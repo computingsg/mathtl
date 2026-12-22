@@ -1,0 +1,22 @@
+{
+ "# square → # identical pieces": "kuadradu # → pedasuk # hanesan",
+ "strips": "pedasuk naruk",
+ "squares": "kuadradu",
+ "triangles": "triángulu",
+ "L shapes": "forma L",
+ "Same shape, same size!": "Forma hanesan, tamañu hanesan!",
+ "straight": "naruk",
+ "L (the same piece, turned)": "L (pedasuk ida-ne'e nafatin, dulas)",
+ "Piece A": "Pedasuk A",
+ "Piece B": "Pedasuk B",
+ "Piece C": "Pedasuk C",
+ "# o'clock: #°": "tuku #: #°",
+ "Opposite angles": "Ángulu opostu",
+ "are equal!": "hanesan!",
+ "# o'clock": "tuku #",
+ "No gaps, no overlaps!": "La mamuk, la taka malu!",
+ "gap: #° − #° = #°": "mamuk: #° − #° = #°",
+ "hexagons": "ezágonu",
+ "gap = ?": "mamuk = ?",
+ "? triangles here": "triángulu hira iha ne'e?"
+}

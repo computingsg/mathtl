@@ -1,0 +1,489 @@
+// Unit 8 · Make a Supposition (t21, t22) and the Maths Story S3 — original content, Timor-Leste context.
+import * as A from '../art.js';
+const { svg, kid, leo } = A;
+const INK = A.ink, S = A.stroke;
+const HF = 'font-family="Lilita One, sans-serif" font-weight="800"';
+const NF = 'font-family="Lexend, sans-serif" font-weight="800"';
+
+/* ===================== shared helpers ===================== */
+function tbl(head, rows, caption = '', compact = false) {
+  const pad = compact ? ' style="padding:5px 8px"' : '';
+  const cell = (c, tag) => (c && typeof c === 'object') ? `<${tag} class="${c.cls || ''}"${pad}>${c.v}</${tag}>` : `<${tag}${pad}>${c}</${tag}>`;
+  return `<table class="tbl"${compact ? ' style="font-size:15px"' : ''}>${head ? `<thead><tr>${head.map(h => cell(h, 'th')).join('')}</tr></thead>` : ''}<tbody>${rows.map(r => `<tr>${r.map((c, i) => cell(c, i === 0 ? 'th' : 'td')).join('')}</tr>`).join('')}</tbody></table>${caption ? `<small>${caption}</small>` : ''}`;
+}
+const H = v => ({ v, cls: 'hl' });
+// Step pictures must not widen the speech bubble on phones: this wrapper adds no width of its own.
+const fit = html => `<div style="width:0;min-width:100%;overflow-x:auto">${html}</div>`;
+
+/* ---------- t21 helpers: chickens and goats ---------- */
+function chicken(x, y, s = 1, flip = false) {
+  return `<g transform="translate(${x} ${y}) scale(${flip ? -s : s} ${s})">
+    <path d="M-6 18 v16 m-6 4 l6 -4 l6 4 M8 18 v16 m-6 4 l6 -4 l6 4" fill="none" stroke="#e08a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-18 -2 q-16 -16 -10 -30 q8 10 18 16z" fill="#a4552a" ${S}/>
+    <ellipse cx="0" cy="4" rx="24" ry="18" fill="#c9702b" ${S}/>
+    <path d="M-12 0 q10 16 22 2" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M12 -26 q2 -10 7 -4 q3 -9 7 -2 q6 -5 5 5z" fill="#f0523d" ${S} stroke-width="2"/>
+    <circle cx="20" cy="-16" r="11" fill="#c9702b" ${S}/>
+    <path d="M30 -19 l10 3 l-10 4z" fill="#ffb81c" ${S} stroke-width="2"/>
+    <path d="M30 -11 q3 9 -4 7z" fill="#f0523d"/>
+    <circle cx="23" cy="-18" r="2.4" fill="${INK}"/></g>`;
+}
+function goat(x, y, s = 1, flip = false) {
+  const fur = '#fdf6e8', dk = '#e3d3b8';
+  return `<g transform="translate(${x} ${y}) scale(${flip ? -s : s} ${s})">
+    ${[-19, -9, 6, 15].map(lx => `<path d="M${lx - 3.5} 10 h8 v24 h-8z" fill="${dk}" ${S} stroke-width="2.4"/><path d="M${lx - 3.5} 31 h8 v5 h-8z" fill="${INK}"/>`).join('')}
+    <path d="M-26 -8 q-10 -4 -8 -14 q8 0 13 8z" fill="${fur}" ${S} stroke-width="2.4"/>
+    <path d="M-28 4 q0 -18 20 -18 h20 q16 0 16 16 q0 16 -18 16 h-20 q-18 0 -18 -14z" fill="${fur}" ${S}/>
+    <path d="M-20 -8 q8 -6 16 0 q4 10 -6 12 q-12 0 -10 -12z" fill="#c98b55"/>
+    <path d="M14 -4 l6 -20 l14 4 l-4 22z" fill="${fur}" ${S} stroke-width="2.6"/>
+    <path d="M22 -32 q-10 -8 -6 -20 q8 4 10 16z M30 -34 q-4 -10 2 -20 q6 6 4 18z" fill="#8a5a3c" ${S} stroke-width="2"/>
+    <path d="M17 -34 q8 -8 18 -2 l12 12 q3 7 -5 8 l-16 -1 q-12 -4 -9 -17z" fill="${fur}" ${S}/>
+    <path d="M19 -30 q-12 -2 -15 6 q8 6 17 1z" fill="${dk}" ${S} stroke-width="2"/>
+    <circle cx="31" cy="-28" r="2.4" fill="${INK}"/><path d="M36 -16 q2 10 -4 12 q-3 -6 -3 -12z" fill="${dk}" ${S} stroke-width="2"/></g>`;
+}
+// A row of heads. The first r animals become goats and get 2 extra (coral) legs: the "swap" picture of the supposition method.
+function legsPic(n, r = 0, label = '') {
+  const w = 31, W = n * w + 12;
+  let g = '';
+  for (let i = 0; i < n; i++) {
+    const x = 6 + w * i + w / 2, gt = i < r;
+    g += `<path d="M${x - 4} 28 L${x - 5} 58 M${x + 4} 28 L${x + 5} 58" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>`;
+    if (gt) g += `<path d="M${x - 8} 26 L${x - 11} 58 M${x + 8} 26 L${x + 11} 58" stroke="#f0523d" stroke-width="3.5" stroke-linecap="round"/>
+      <text x="${x}" y="76" text-anchor="middle" ${NF} font-size="13" fill="#d6453a">+2</text>`;
+    g += gt ? `<path d="M${x - 2} 11 q-8 -4 -6 -13 q6 2 8 11z M${x + 2} 11 q8 -4 6 -13 q-6 2 -8 11z" fill="#8a5a3c" ${S} stroke-width="1.8"/>`
+      : `<path d="M${x - 5} 10 q2 -8 5 -3 q3 -7 6 1z" fill="#f0523d" ${S} stroke-width="1.8"/>`;
+    g += `<circle cx="${x}" cy="19" r="10" fill="${gt ? '#fdf6e8' : '#e9a56b'}" ${S} stroke-width="2.4"/>`;
+  }
+  return svg(`0 -6 ${W} ${r ? 90 : 72}`, g, label, `style="max-width:${Math.round(W * 1.05)}px"`);
+}
+function fence(x, y, w, h = 56) {
+  let g = `<rect x="${x}" y="${y + 10}" width="${w}" height="9" rx="3" fill="#d9a36b" ${S} stroke-width="2.4"/><rect x="${x}" y="${y + h - 22}" width="${w}" height="9" rx="3" fill="#d9a36b" ${S} stroke-width="2.4"/>`;
+  for (let px = x + 6; px <= x + w - 6; px += 38) g += `<rect x="${px - 5}" y="${y}" width="10" height="${h}" rx="3" fill="#c98b55" ${S} stroke-width="2.4"/>`;
+  return g;
+}
+// motorbike (2 wheels) or, with three = true, a three-wheeler with a cargo tray (one wheel in front, two behind)
+function moto(x, y, s = 1, three = false, c = '#d7263d') {
+  const wh = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="${INK}" stroke-width="6"/><circle cx="${cx}" cy="${cy}" r="3" fill="${INK}"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+    ${three ? `<circle cx="-48" cy="-3" r="12" fill="#9aa7c2" stroke="${INK}" stroke-width="6"/>${wh(-32, 0, 13)}<path d="M-66 -40 h54 v24 h-54z" fill="${c}" ${S}/><path d="M-66 -31 h54 M-48 -40 v24 M-30 -40 v24" stroke="${INK}" stroke-width="2"/>` : wh(-30, 0, 13)}${wh(32, 0, 13)}
+    <path d="M-10 -4 h16 l6 -14 h-24z" fill="#9aa7c2" ${S} stroke-width="2.4"/>
+    ${three ? '' : `<path d="M-40 -18 q12 -10 26 -2 l-4 8 q-12 -4 -20 0z" fill="${c}" ${S} stroke-width="2.4"/>`}
+    <path d="M-14 -24 h16 l8 6 h6 l6 -18 l8 4 l-8 24 q-10 6 -20 4 l-18 -12z" fill="${c}" ${S} stroke-width="2.6"/>
+    <path d="M${three ? -10 : -28} -28 h${three ? 14 : 32} q2 6 -4 6 h-${three ? 10 : 26}z" fill="${INK}"/>
+    <path d="M32 0 L22 -38 M22 -38 l-9 -5 M22 -38 l6 -3" ${S} stroke-width="4" fill="none"/></g>`;
+}
+
+/* ===================== Topic 21 ===================== */
+const t21 = {
+  id: 't21',
+  title: 'Chickens and Goats',
+  intro: 'Count the heads, count the legs… then work out how many of each animal there are! The <b>supposition method</b> cracks these puzzles without endless guessing.',
+  skills: ['Supposition', 'Reasoning', 'Checking'],
+  art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#fff6e4"/>
+    <path d="M0 168 q180 -22 360 0 v32 q0 20 -20 20 h-320 q-20 0 -20 -20z" fill="#bde6a8"/>
+    <rect x="66" y="14" width="228" height="50" rx="12" fill="#fff" ${S}/>
+    <text x="180" y="47" text-anchor="middle" ${HF} font-size="23" fill="${INK}">10 heads · 28 legs</text>
+    ${chicken(88, 140, 1.35)}${goat(270, 138, 1.35, true)}
+    <text x="180" y="150" text-anchor="middle" ${HF} font-size="56" fill="#b54ac4">?</text>
+    <text x="180" y="206" text-anchor="middle" ${NF} font-size="15" fill="#2c7a3e">How many of each?</text>`, 'A chicken and a goat under a sign saying 10 heads and 28 legs'),
+  explore: {
+    setup: 'Tomás and Zélia are visiting Rosa\'s grandmother near <b>Lospalos</b>. Her chickens and goats are resting in the yard, behind a fence. Tomás looks over the fence and counts <b>10 heads</b>. Zélia crouches down, looks under it and counts <b>28 legs</b>.',
+    art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#e8f6ff"/>
+      ${A.cloud(110, 10, .6)}${A.cloud(20, 26, .5)}
+      <path d="M0 150 q170 -18 340 0 v130 q0 20 -20 20 h-300 q-20 0 -20 -20z" fill="#bde6a8"/>
+      ${A.palm(312, 152, .95)}${A.tree(170, 152, .62)}
+      ${kid('arjun', { x: 70, y: 92, s: .74, pose: 'think', mood: 'think' })}${kid('chloe', { x: 258, y: 104, s: .66, pose: 'wave', flip: true })}
+      ${fence(12, 150, 316, 54)}
+      ${chicken(48, 264, .62)}${goat(112, 260, .66)}${chicken(178, 268, .62, true)}${goat(236, 262, .66, true)}${chicken(300, 260, .62, true)}`, 'Tomás and Zélia behind a fence, with some of the chickens and goats in the yard'),
+    steps: [
+      { who: 'arjun', mood: 'think', text: 'How many chickens and how many goats are there? I could guess and check… but that might take a long time.' },
+      { who: 'leo', text: 'Let\'s make a <b>supposition</b>. Suppose all 10 animals were chickens. Each chicken has 2 legs, so there would be 10 × 2 = <b>20 legs</b>.', art: () => legsPic(10, 0, 'Ten heads, each with 2 legs: 20 legs') },
+      { who: 'chloe', text: 'But I counted <b>28</b> legs. Our supposition is 28 − 20 = <b>8 legs short</b>!' },
+      { who: 'leo', text: 'Now swap one chicken for a goat. The number of heads stays at 10, but we <b>gain 2 legs</b>, because a goat has 4 − 2 = 2 more legs than a chicken.',
+        art: () => tbl(['Goats', 'Chickens', 'Number of legs'], [['0', '10', '20'], ['1', '9', '22'], ['2', '8', '24'], ['3', '7', '26'], [H('4'), H('6'), H('<b>28</b>')]], 'Every swap adds 2 legs.', true) },
+      { who: 'weiming', text: 'We are 8 legs short, and each swap adds 2 legs. 8 ÷ 2 = 4 swaps. So there are <b>4 goats</b> and 10 − 4 = <b>6 chickens</b>!', art: () => legsPic(10, 4, 'Four of the animals get 2 extra legs each: 28 legs') },
+      { who: 'aisyah', text: 'Check: 6 × 2 + 4 × 4 = 12 + 16 = 28 legs ✓. We can also suppose they were <b>all goats</b>: 10 × 4 = 40 legs. That is 12 legs too many. 12 ÷ 2 = 6 chickens. Same answer!' },
+      { who: 'leo', text: 'The supposition method works whenever two kinds of things are counted together: $1 notes and $5 notes, motorbikes and cars, small boats and big boats… <b>Suppose</b> they are all one kind, find the <b>difference</b>, then <b>divide</b> by the change for each swap.' },
+    ],
+  },
+  keys: [
+    { title: 'Suppose they are all the same', text: 'Pretend every item is the same kind, e.g. all chickens. Work out the total you would get.' },
+    { title: 'Find the difference', text: 'Compare with the real total. All chickens: 20 legs. Real: 28 legs. Difference: 8 legs.' },
+    { title: 'Divide by the change per swap', text: 'One swap changes the total by 4 − 2 = 2 legs. 8 ÷ 2 = 4 swaps, so there are <b>4 of the other kind</b> (goats).' },
+    { title: 'Check both facts', text: 'Your answer must give the right number of heads <b>and</b> the right number of legs. Careful: supposing "all chickens" finds the <b>goats</b> first.' },
+  ],
+  practice: [
+    { id: 'a', level: 1, type: 'blanks', prompt: 'In Domingos\'s yard in Viqueque there are chickens and goats. There are <b>12 heads</b> and <b>32 legs</b>. Fill in the steps.',
+      template: 'If all 12 animals were chickens, there would be {0} legs.<br>That is {1} legs fewer than the real number.<br>So there are {2} goats and {3} chickens.',
+      blanks: [{ answer: 24, size: 'sm' }, { answer: 8, size: 'sm' }, { answer: 4, size: 'sm' }, { answer: 8, size: 'sm' }],
+      hint: 'All chickens: 12 × 2 legs. Each goat has 2 more legs than a chicken.',
+      solution: ['Suppose all were chickens: 12 × 2 = 24 legs.', 'Legs short: 32 − 24 = 8.', 'Each swap from a chicken to a goat adds 2 legs: 8 ÷ 2 = <b>4 goats</b>.', 'Chickens: 12 − 4 = <b>8</b>. Check: 8 × 2 + 4 × 4 = 16 + 16 = 32 ✓'] },
+    { id: 'b', level: 1, type: 'blanks', prompt: 'On market day in <b>Maliana</b>, 20 motorbikes and three-wheelers are parked under the trees. A three-wheeler is a motorbike with a tray for carrying goods. Altogether they have <b>47 wheels</b>. How many of each are there?',
+      art: svg('0 0 340 104', `${moto(84, 60, 1.05, false, '#0b8f8c')}${moto(256, 60, 1.05, true, '#f0523d')}<text x="80" y="98" text-anchor="middle" ${NF} font-size="14" fill="${INK}">motorbike: 2 wheels</text><text x="250" y="98" text-anchor="middle" ${NF} font-size="14" fill="${INK}">three-wheeler: 3 wheels</text>`, 'A motorbike with 2 wheels and a three-wheeler with 3 wheels', 'style="max-width:340px"'),
+      template: '{0} motorbikes and {1} three-wheelers', blanks: [{ answer: 13, size: 'sm' }, { answer: 7, size: 'sm' }],
+      hint: 'Suppose all 20 were motorbikes. How many wheels would that be? Each three-wheeler has 1 more wheel than a motorbike.',
+      solution: ['Suppose all 20 were motorbikes: 20 × 2 = 40 wheels.', 'Wheels short: 47 − 40 = 7.', 'Each three-wheeler has 3 − 2 = 1 more wheel, so there are 7 ÷ 1 = <b>7 three-wheelers</b>.', 'Motorbikes: 20 − 7 = <b>13</b>. Check: 13 × 2 + 7 × 3 = 26 + 21 = 47 ✓'] },
+    { id: 'c', level: 1, type: 'blanks', prompt: 'At the meeting of the women\'s savings group in Suai, Tia Olinda counts the money in the box. There are <b>15</b> notes. Some are <b>$1</b> notes and the rest are <b>$5</b> notes. They make <b>$43</b> altogether. How many of each note are there?',
+      template: '{0} notes of $1 and {1} notes of $5', blanks: [{ answer: 8, size: 'sm' }, { answer: 7, size: 'sm' }],
+      hint: 'Suppose all 15 notes were $1 notes. How much money is missing? Each $5 note is worth $4 more than a $1 note.',
+      solution: ['Suppose all 15 notes were $1 notes: 15 × $1 = $15.', 'Missing: $43 − $15 = $28.', 'Swapping a $1 note for a $5 note adds $4: $28 ÷ $4 = <b>7</b> notes of $5.', 'Notes of $1: 15 − 7 = <b>8</b>. Check: 8 × $1 + 7 × $5 = $8 + $35 = $43 ✓'] },
+    { id: 'd', level: 2, type: 'blanks', prompt: 'On a school trip to the beach at <b>Tutuala</b>, 72 pupils and teachers cross over to Jaco island. The fishermen need 15 boats. Some boats carry <b>4</b> people and the rest carry <b>6</b> people. Every boat is full. How many 6-person boats are there?',
+      art: svg('0 0 340 96', `<rect width="340" height="96" rx="16" fill="#d9f1fa"/><path d="M0 64 q21 -9 42 0 t42 0 t42 0 t42 0 t42 0 t42 0 t42 0 t46 0 v16 q0 16 -16 16 h-308 q-16 0 -16 -16z" fill="#7cc4dd"/>
+        ${[0, 1, 2, 3].map(i => `<circle cx="${61 + i * 16}" cy="38" r="7" fill="#a86f48" ${S} stroke-width="2"/>`).join('')}${A.beiro(24, 68, .95, '#f0523d')}
+        ${[0, 1, 2, 3, 4, 5].map(i => `<circle cx="${209 + i * 16}" cy="34" r="7" fill="#a86f48" ${S} stroke-width="2"/>`).join('')}${A.beiro(174, 68, 1.14, '#ffb81c')}
+        <text x="85" y="91" text-anchor="middle" ${NF} font-size="14" fill="${INK}">4 people</text><text x="249" y="91" text-anchor="middle" ${NF} font-size="14" fill="${INK}">6 people</text>`, 'A small boat with 4 people and a bigger boat with 6 people', 'style="max-width:360px"'),
+      template: '{0} boats for 6 people', blanks: [{ answer: 6, size: 'sm' }],
+      hint: 'Suppose all 15 boats were 4-person boats. How many people would have no place?',
+      solution: ['Suppose all 15 boats were 4-person boats: 15 × 4 = 60 places.', 'People without a place: 72 − 60 = 12.', 'Changing a 4-person boat into a 6-person boat gives 2 more places: 12 ÷ 2 = <b>6</b> boats for 6 people.', 'Check: 9 boats × 4 + 6 boats × 6 = 36 + 36 = 72 ✓'] },
+    { id: 'e', level: 2, type: 'mcq', prompt: 'In a basketball match between two schools in Baucau, Manuela\'s team scores <b>33 points</b> from <b>14 baskets</b>. Each basket is worth either 2 points or 3 points. How many <b>3-point</b> baskets does the team score?',
+      options: ['5', '7', '9', '11'], answer: 0,
+      hint: 'Suppose all 14 baskets were 2-pointers. How many points short is that?',
+      solution: ['Suppose all 14 baskets were 2-pointers: 14 × 2 = 28 points.', 'Points short: 33 − 28 = 5.', 'Each 3-pointer is worth 1 point more, so there are 5 ÷ 1 = <b>5</b> three-point baskets (and 9 two-point baskets).', 'Check: 9 × 2 + 5 × 3 = 18 + 15 = 33 ✓ (9 is the number of 2-point baskets, a common slip!)'] },
+    { id: 'f', level: 2, type: 'blanks', prompt: 'For <b>20 May</b>, a school in Same holds a quiz with 20 questions. A correct answer earns <b>5 points</b>. A wrong answer <b>loses 2 points</b>. Joanico answers every question and scores <b>72 points</b>. How many questions does he get right?',
+      template: '{0} correct answers', blanks: [{ answer: 16, size: 'sm' }],
+      hint: 'Suppose he got all 20 right. Each wrong answer does not just miss 5 points; it also takes away 2. How much does one wrong answer cost him?',
+      solution: ['Suppose all 20 answers were correct: 20 × 5 = 100 points.', 'Points short: 100 − 72 = 28.', 'Each wrong answer loses the 5 points <b>and</b> takes away 2 more: it costs 5 + 2 = 7 points.', 'Wrong answers: 28 ÷ 7 = 4. Correct answers: 20 − 4 = <b>16</b>.', 'Check: 16 × 5 − 4 × 2 = 80 − 8 = 72 ✓'] },
+    { id: 'g', level: 3, type: 'blanks', prompt: 'Tiu Amaro drives <b>300</b> small clay pots from Manatuto to a shop in Dili. The road has many holes, so he drives slowly. He is paid <b>20 centavos</b> for each pot that arrives safely, but he must pay <b>$1</b> for each pot that breaks. He receives <b>$54</b> altogether. How many pots broke?',
+      template: '{0} pots broke', blanks: [{ answer: 5, size: 'sm' }],
+      hint: 'Suppose no pots broke. How much would he get? Work in centavos. One broken pot loses the 20 centavos and costs another 100 centavos.',
+      solution: ['Suppose all 300 pots arrived safely: 300 × 20 centavos = 6000 centavos = $60.', 'He is short by $60 − $54 = $6 = 600 centavos.', 'Each broken pot: he misses 20 centavos and pays 100 centavos, so it costs him 120 centavos.', 'Broken pots: 600 ÷ 120 = <b>5</b>.', 'Check: 295 × 20 centavos = $59, and $59 − 5 × $1 = $54 ✓'] },
+    { id: 'h', level: 3, type: 'blanks', prompt: 'On Sunday morning, <b>motorbikes</b> (2 wheels), <b>three-wheelers</b> (3 wheels) and <b>cars</b> (4 wheels) are parked in front of a church in Baucau. There are 30 of them with <b>78 wheels</b> altogether. There are as many three-wheelers as cars. How many <b>motorbikes</b> are there?',
+      template: '{0} motorbikes', blanks: [{ answer: 18, size: 'sm' }],
+      hint: 'Group one three-wheeler with one car: that pair is 2 vehicles with 7 wheels. Suppose all 30 were motorbikes, then swap 2 motorbikes for one pair at a time.',
+      solution: ['Three-wheelers and cars come in pairs: 1 three-wheeler + 1 car = 2 vehicles with 3 + 4 = 7 wheels.', 'Suppose all 30 were motorbikes: 30 × 2 = 60 wheels. Short: 78 − 60 = 18 wheels.', 'Swapping 2 motorbikes (4 wheels) for one pair (7 wheels) adds 3 wheels.', 'Number of pairs: 18 ÷ 3 = 6. So 6 three-wheelers and 6 cars.', 'Motorbikes: 30 − 6 − 6 = <b>18</b>. Check: 18 × 2 + 6 × 3 + 6 × 4 = 36 + 18 + 24 = 78 ✓'] },
+    { id: 'i', level: 3, type: 'blanks', prompt: 'A maths competition practice at Ermelinda\'s school has 15 questions. A correct answer earns <b>6 points</b>, a wrong answer <b>loses 2 points</b> and a blank earns <b>0 points</b>. Ermelinda scores <b>62 points</b>. She left exactly as many questions blank as she got wrong. How many did she get right?',
+      template: '{0} correct answers', blanks: [{ answer: 11, size: 'sm' }],
+      hint: 'Wrong answers and blanks come in pairs. Suppose all 15 were correct. How many points does it cost to change 2 correct answers into 1 wrong answer and 1 blank?',
+      solution: ['Suppose all 15 answers were correct: 15 × 6 = 90 points. Short: 90 − 62 = 28 points.', 'Change 2 correct answers (12 points) into 1 wrong (−2) and 1 blank (0). That costs 12 + 2 = 14 points.', 'Number of such pairs: 28 ÷ 14 = 2. So 2 wrong answers and 2 blanks.', 'Correct answers: 15 − 2 − 2 = <b>11</b>.', 'Check: 11 × 6 − 2 × 2 = 66 − 4 = 62 ✓'] },
+  ],
+  adult: 'Curriculum link: number and calculation; the method itself builds the logical and abstract thinking the national basic curriculum asks for. The page needs only multiplication, subtraction and division with whole numbers. <b>Extra challenge:</b> heads-and-legs puzzles go beyond what most Grade 4 classes do, and questions 7 to 9 are hard. Common mistakes: dividing the difference by 4 (legs per goat) instead of by 2 (the <i>difference</i> per swap); forgetting that supposing "all chickens" finds the number of <b>goats</b> first; and in quiz problems, using 2 instead of 5 + 2 = 7 for the cost of one wrong answer. Tip: act it out with 10 stones for the heads and a handful of maize grains for the legs. Give every stone 2 grains, then hand out the grains that are left, 2 at a time. The stones that get extra grains are the goats.',
+};
+
+/* ---------- t22 helpers ---------- */
+function star(x, y, r, c = '#ffb81c', rot = 0) {
+  let d = '';
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; d += `${i ? 'L' : 'M'}${(x + rr * Math.cos(a)).toFixed(1)} ${(y + rr * Math.sin(a)).toFixed(1)}`; }
+  return `<path d="${d}Z" fill="${c}" ${S} stroke-width="2" transform="rotate(${rot} ${x} ${y})"/>`;
+}
+// n equal unit squares, split into coloured segments: segs [{k, c, t}]
+function unitBar(n, segs, { u = 25, label = '' } = {}) {
+  let g = '', i = 0;
+  const x0 = 6, W = n * u + 12;
+  for (const sg of segs) {
+    for (let j = 0; j < sg.k; j++) g += `<rect x="${x0 + (i + j) * u}" y="6" width="${u}" height="30" fill="${sg.c}" ${S} stroke-width="2.2"/>`;
+    const a = x0 + i * u, b = x0 + (i + sg.k) * u;
+    if (sg.t) g += `<path d="M${a + 2} 44 v6 h${b - a - 4} v-6" fill="none" stroke="${INK}" stroke-width="2"/><text x="${(a + b) / 2}" y="70" text-anchor="middle" ${NF} font-size="17" fill="${INK}">${sg.t}</text>`;
+    i += sg.k;
+  }
+  return svg(`0 0 ${W} 78`, g, label, `style="max-width:${W + 20}px"`);
+}
+
+/* ===================== Topic 22 ===================== */
+const t22 = {
+  id: 't22',
+  title: 'Trying Out Specific Numbers',
+  intro: 'Some problems never tell you the total: "a tank", "a batch", "her money". The trick? <b>Suppose</b> a friendly number for it, and the problem becomes easy!',
+  skills: ['Supposition', 'Common multiples', 'Rates'],
+  art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#e9f7ff"/>
+    <rect x="14" y="34" width="132" height="12" rx="5" fill="#b9c3d6" ${S} stroke-width="2.4"/><rect x="128" y="34" width="14" height="30" rx="4" fill="#b9c3d6" ${S} stroke-width="2.4"/>
+    <rect x="216" y="34" width="54" height="12" rx="5" fill="#b9c3d6" ${S} stroke-width="2.4"/><rect x="216" y="34" width="14" height="30" rx="4" fill="#b9c3d6" ${S} stroke-width="2.4"/>
+    <path d="M135 66 v50 M223 66 v70" stroke="#3fa7d6" stroke-width="5" stroke-linecap="round" stroke-dasharray="7 6"/>
+    <rect x="110" y="80" width="140" height="122" rx="10" fill="#fff" ${S}/>
+    <rect x="112" y="138" width="136" height="62" rx="8" fill="#8cc9ff"/>
+    <path d="M112 140 q17 -7 34 0 t34 0 t34 0 t34 0" fill="none" stroke="#fff" stroke-width="3"/>
+    <rect x="110" y="80" width="140" height="122" rx="10" fill="none" ${S}/>
+    <text x="180" y="122" text-anchor="middle" ${HF} font-size="26" fill="${INK}">? L</text>
+    <text x="22" y="26" ${NF} font-size="15" fill="${INK}">Tap A: 4 h</text><text x="206" y="26" ${NF} font-size="15" fill="${INK}">Tap B: 12 h</text>
+    <g transform="translate(-9 0) rotate(6 312 132)"><rect x="268" y="92" width="88" height="82" rx="4" fill="#fff3b0" ${S} stroke-width="2.4"/>
+      <text x="312" y="120" text-anchor="middle" ${HF} font-size="16" fill="#b54ac4">Suppose</text><text x="312" y="140" text-anchor="middle" ${HF} font-size="16" fill="#b54ac4">it holds</text><text x="312" y="162" text-anchor="middle" ${HF} font-size="20" fill="#d6453a">12 L!</text></g>`, 'Two taps filling a tank of unknown size, with a note saying suppose it holds 12 litres'),
+  explore: {
+    setup: 'It is December, and the young people of the neighbourhood are building a nativity scene beside the road. They need a batch of paper stars for the roof. <b>Rosa</b> can cut out the whole batch by herself in <b>3 hours</b>. <b>Tomás</b> needs <b>6 hours</b>. Nobody has said how many stars are in the batch!',
+    art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#e9f4fb"/>
+      <path d="M0 150 q90 -34 170 -10 t170 -6 v146 q0 20 -20 20 h-300 q-20 0 -20 -20z" fill="#d8ecc6"/>
+      ${A.palm(24, 176, 1)}${A.palm(318, 176, 1)}
+      <path d="M84 176 v-94 M256 176 v-94" ${S} stroke-width="8"/><path d="M84 176 v-94 M256 176 v-94" stroke="#c98b55" stroke-width="4"/>
+      <path d="M62 92 L170 28 L278 92 l-10 12 L170 48 L72 104z" fill="#b98a4a" ${S}/><path d="M92 86 l6 -8 M122 68 l6 -8 M218 68 l-6 -8 M248 86 l-6 -8" stroke="#7a5a33" stroke-width="3" stroke-linecap="round"/>
+      ${star(170, 26, 20, '#ffb81c')}${[[108, 62, '#f0523d'], [232, 62, '#3fa7d6'], [136, 46, '#5ab14a'], [204, 46, '#b54ac4']].map(([x, y, c]) => star(x, y + 16, 9, c)).join('')}
+      <path d="M156 188 l14 -14 l14 14" fill="none" ${S} stroke-width="5"/><path d="M150 158 q20 -14 40 0z" fill="#ffe27a" ${S} stroke-width="2.4"/><path d="M146 157 h48 l-9 18 h-30z" fill="#c98b55" ${S} stroke-width="2.6"/>
+      ${kid('aisyah', { x: 104, y: 120, s: .78, pose: 'wave' })}${kid('arjun', { x: 238, y: 120, s: .78, pose: 'think', mood: 'think', flip: true })}
+      ${A.table(40, 206, 260)}
+      ${star(76, 198, 11, '#ffb81c', 10)}${star(104, 199, 9, '#f0523d', -8)}${star(132, 197, 11, '#b54ac4', 4)}${star(204, 199, 10, '#5ab14a', -12)}${star(232, 197, 11, '#3fa7d6', 6)}${star(262, 199, 9, '#ffb81c', -6)}
+      <rect x="84" y="246" width="172" height="34" rx="12" fill="#fff" ${S}/><text x="170" y="269" text-anchor="middle" ${HF} font-size="18" fill="${INK}">How many stars?</text>`, 'Rosa and Tomás cutting out paper stars at a table in front of a small hut for the nativity scene'),
+    steps: [
+      { who: 'arjun', mood: 'think', text: 'If we work together, how long will it take? We don\'t even know how many stars there are!' },
+      { who: 'leo', text: 'When a number is missing, <b>suppose</b> one! Choose a number that divides nicely by both 3 and 6. Let\'s suppose the batch has <b>12 stars</b>.' },
+      { who: 'aisyah', text: 'Then in 1 hour I cut out 12 ÷ 3 = <b>4 stars</b>, and Tomás cuts out 12 ÷ 6 = <b>2 stars</b>. Together we make 4 + 2 = <b>6 stars</b> every hour.' },
+      { who: 'weiming', text: '12 stars ÷ 6 stars per hour = <b>2 hours</b>. Done!' },
+      { who: 'chloe', mood: 'think', text: 'But what if the real batch has 60 stars, or 300? Does the answer change? Let\'s test a few:',
+        art: () => tbl(['Stars in the batch', '12', '60', '300'], [['Rosa in 1&nbsp;h', '4', '20', '100'], ['Tomás in 1&nbsp;h', '2', '10', '50'], ['Together in 1&nbsp;h', '6', '30', '150'], ['Time together', H('2&nbsp;h'), H('2&nbsp;h'), H('2&nbsp;h')]], '', true) },
+      { who: 'leo', text: 'It is <b>always 2 hours</b>! The size of the batch does not matter, so we may suppose any number we like. The smartest choice is a <b>common multiple</b> of the numbers in the problem, so that everything divides exactly.' },
+      { who: 'arjun', text: 'It works for fractions too. To compare [[f:1/3]] and [[f:1/4]] of something, suppose there are 12 of them: [[f:1/3]] of 12 is 4 and [[f:1/4]] of 12 is 3.',
+        art: () => unitBar(12, [{ k: 4, c: '#c9bdff', t: '⅓ → 4' }, { k: 3, c: '#ffd2cc', t: '¼ → 3' }, { k: 5, c: '#fff', t: '5 left' }], { label: 'A bar of 12 units: 4, 3 and 5 units' }) },
+    ],
+  },
+  keys: [
+    { title: 'No total? Suppose one!', text: 'If a problem only gives times, fractions or "times as much", choose a number for the unknown amount.' },
+    { title: 'Pick a common multiple', text: '3 hours and 6 hours: suppose 6 or 12. [[f:1/3]] and [[f:1/4]]: suppose 12. Then everything divides exactly.' },
+    { title: 'How much in 1 hour?', text: 'Total ÷ time = amount done in 1 hour. When people or taps work together, <b>add</b> the amounts for 1 hour.' },
+    { title: 'Same answer every time', text: 'The answer does not depend on the number you chose. Try a second number to check!' },
+  ],
+  practice: [
+    { id: 'a', level: 1, type: 'blanks', prompt: 'Tia Celeste goes to the market in Gleno. She spends [[f:1/3]] of her money on rice and [[f:1/4]] of her money on cooking oil. What fraction of her money is left? Give your answer in its simplest form.',
+      template: '{f:0,1} of her money is left', blanks: [{ answer: 5, label: 'numerator' }, { answer: 12, label: 'denominator' }],
+      hint: 'Suppose she has $12 (12 can be divided by 3 and by 4). How many dollars does she spend on each thing?',
+      solution: ['Suppose Tia Celeste has $12.', 'Rice: [[f:1/3]] of $12 = $4. Cooking oil: [[f:1/4]] of $12 = $3.',
+        unitBar(12, [{ k: 4, c: '#c9bdff', t: '$4' }, { k: 3, c: '#ffd2cc', t: '$3' }, { k: 5, c: '#fff', t: '$5 left' }], { label: 'A bar of $12 split into $4, $3 and $5' }),
+        'Left: $12 − $4 − $3 = $5, which is [[f:5/12]] of $12.', 'So <b>[[f:5/12]]</b> of her money is left. (Try supposing $24: $8 + $6 spent, $10 left, and [[f:10/24]] = [[f:5/12]] ✓)'] },
+    { id: 'b', level: 1, type: 'blanks', prompt: 'At the kiosk near the school, an exercise book costs <b>3 times</b> as much as a pencil. A ball costs <b>5 times</b> as much as an exercise book. With the money for <b>2 balls</b>, how many pencils can you buy?',
+      template: '{0} pencils', blanks: [{ answer: 30 }],
+      hint: 'No prices are given, so suppose a pencil costs $1. Then work out the exercise book and the ball.',
+      solution: ['Suppose a pencil costs $1.', 'An exercise book costs 3 × $1 = $3. A ball costs 5 × $3 = $15.', '2 balls cost 2 × $15 = $30.', '$30 buys 30 ÷ 1 = <b>30 pencils</b>. (Supposing the pencil costs 10 centavos gives the same answer!)'] },
+    { id: 'c', level: 1, type: 'blanks', prompt: 'A path runs along the beach in <b>Liquiçá</b>. Abílio walks the whole path in <b>12 minutes</b>. Mana Joaninha cycles the same path in <b>4 minutes</b>. They start from opposite ends at the same time. After how many minutes do they meet?',
+      template: 'They meet after {0} minutes', blanks: [{ answer: 3, size: 'sm' }],
+      hint: 'Suppose the path is 1200 m long. How many metres does each of them cover in 1 minute? How much of the gap closes every minute?',
+      solution: ['Suppose the path is 1200 m long.', 'In 1 minute, Abílio walks 1200 ÷ 12 = 100 m and Mana Joaninha cycles 1200 ÷ 4 = 300 m.', 'Together they close 100 + 300 = 400 m of the gap every minute.', 'Time to meet: 1200 ÷ 400 = <b>3 minutes</b>.'] },
+    { id: 'd', level: 2, type: 'blanks', prompt: 'A school garden in Ainaro has a water tank. <b>Tap A</b> alone fills it in <b>4 hours</b>. <b>Tap B</b> alone fills it in <b>12 hours</b>. How long do the two taps take to fill the empty tank together?',
+      template: '{0} hours', blanks: [{ answer: 3, size: 'sm' }],
+      hint: 'Suppose the tank holds 12 litres. How many litres does each tap pour in 1 hour?',
+      solution: ['Suppose the tank holds 12 L (a multiple of both 4 and 12).', 'In 1 hour: Tap A pours 12 ÷ 4 = 3 L and Tap B pours 12 ÷ 12 = 1 L.', 'Together: 3 + 1 = 4 L every hour.', 'Time: 12 ÷ 4 = <b>3 hours</b>.'] },
+    { id: 'e', level: 2, type: 'blanks', prompt: 'For her brother\'s First Communion party, Maria\'s family cooks katupa, rice in small palm-leaf parcels. They fill three baskets, A, B and C, with the <b>same number</b> of katupa. Then Maria moves <b>12</b> katupa from Basket A to Basket B, then <b>7</b> from Basket B to Basket C, and then <b>10</b> from Basket C to Basket A. Which basket now has the most, which has the fewest, and how many more does the fullest basket have than the emptiest?',
+      template: 'Most: Basket {0} &nbsp; Fewest: Basket {1} &nbsp; Difference: {2} katupa', blanks: [{ answer: ['B', 'Basket B', 'Raga B'], kind: 'text', size: 'sm' }, { answer: ['C', 'Basket C', 'Raga C'], kind: 'text', size: 'sm' }, { answer: 8, size: 'sm' }],
+      hint: 'We are not told how many katupa each basket had. Suppose each basket started with 50, then follow the moves one by one.',
+      solution: ['Suppose each basket started with 50 katupa.',
+        tbl(['', 'Basket A', 'Basket B', 'Basket C'], [['Start', '50', '50', '50'], ['A→B&nbsp;12', '38', '62', '50'], ['B→C&nbsp;7', '38', '55', '57'], ['C→A&nbsp;10', H('48'), H('55'), H('47')]], '', true),
+        'Basket B has the most (55) and Basket C has the fewest (47).', 'Difference: 55 − 47 = <b>8 katupa</b>. Supposing a different starting number changes every basket by the same amount, so the answer stays the same.'] },
+    { id: 'f', level: 2, type: 'blanks', prompt: 'After the coffee harvest in Letefoho, Filomena, her brother and her sister each put some money into a box for a cousin\'s wedding. Her brother puts in <b>half</b> as much as Filomena. Her sister puts in <b>3 times</b> as much as Filomena. On average, the three of them put in <b>$30</b> each. How much does her sister put in?',
+      template: '${0}', blanks: [{ answer: 60 }],
+      hint: 'Suppose her brother puts in $1 (so there are no halves). Find what the others put in and their average. How many times bigger is the real average?',
+      solution: ['Suppose her brother puts in $1. Then Filomena puts in $2 and her sister puts in 3 × $2 = $6.', 'Total: $1 + $2 + $6 = $9. Average: $9 ÷ 3 = $3.', 'The real average is $30, which is 10 times as much as $3.', 'So everything is 10 times as much: her sister puts in 10 × $6 = <b>$60</b>.', 'Check: $10 + $20 + $60 = $90, and $90 ÷ 3 = $30 ✓'] },
+    { id: 'g', level: 3, type: 'mcq', prompt: 'Before Christmas, a shop in Dili <b>raises</b> the price of a football by [[f:1/5]]. In January, the shop <b>lowers</b> the new price by [[f:1/5]]. Compared with the original price, the final price is…',
+      options: ['the same as the original price', 'higher by [[f:1/25]] of the original price', 'lower by [[f:1/25]] of the original price', 'lower by [[f:1/5]] of the original price'], answer: 2,
+      hint: 'Suppose the original price is $25 (divisible by 5, and the new price will be too). Work out the price after each change.',
+      solution: ['Suppose the original price is $25.', 'Raise by [[f:1/5]]: [[f:1/5]] of $25 = $5, so the new price is $30.', 'Lower by [[f:1/5]]: [[f:1/5]] of $30 = $6, so the final price is $24.', 'The final price is $1 lower, and $1 is [[f:1/25]] of $25.', 'So it is <b>lower by [[f:1/25]] of the original price</b>. It is not the same, because the second [[f:1/5]] is taken from a <i>bigger</i> price.'] },
+    { id: 'h', level: 3, type: 'blanks', prompt: 'Zito and Lurdes paint a big picture of the sea on their school wall in Oecusse. Zito alone would take <b>6 days</b>. Lurdes alone would take <b>9 days</b>. They take turns: Zito paints on Day 1, Lurdes on Day 2, Zito on Day 3, and so on. On which day is the picture finished?',
+      template: 'On Day {0}', blanks: [{ answer: 7, size: 'sm' }],
+      hint: 'Suppose the picture has 18 equal parts (18 is a multiple of 6 and 9). How many parts does each of them paint in a day?',
+      solution: ['Suppose the picture has 18 parts. Zito paints 18 ÷ 6 = 3 parts a day; Lurdes paints 18 ÷ 9 = 2 parts a day.', 'Every 2 days (Zito + Lurdes), 3 + 2 = 5 parts are painted.',
+        tbl(['Day', 'Painter', 'Parts done'], [['1', 'Zito', '3'], ['2', 'Lurdes', '5'], ['3', 'Zito', '8'], ['4', 'Lurdes', '10'], ['5', 'Zito', '13'], ['6', 'Lurdes', '15'], [H('7'), H('Zito'), H('<b>18</b>')]], '', true),
+        'After Day 6, 15 parts are done and 3 are left. Zito paints exactly 3 parts on Day 7.', 'The picture is finished on <b>Day 7</b>.'] },
+    { id: 'i', level: 3, type: 'blanks', prompt: 'The goats keep eating the vegetables, so the school garden needs a bamboo fence. Tiu Mariano can build it by himself in <b>6 hours</b>. When Tiu Mariano and Tia Delfina work together, they take <b>4 hours</b>. How long would <b>Tia Delfina</b> take to build the fence by herself?',
+      template: '{0} hours', blanks: [{ answer: 12 }],
+      hint: 'Suppose the fence has 12 sections. How many sections does Tiu Mariano build in 1 hour? How many do the two of them build in 1 hour?',
+      solution: ['Suppose the fence has 12 sections (12 is a multiple of 6 and 4).', 'Tiu Mariano builds 12 ÷ 6 = 2 sections an hour.', 'Together they build 12 ÷ 4 = 3 sections an hour.', 'So Tia Delfina builds 3 − 2 = 1 section an hour.', 'By herself she needs 12 ÷ 1 = <b>12 hours</b>.'] },
+  ],
+  adult: 'Curriculum link: number, calculation and fractions of a quantity; builds the skill of forming a hypothesis and testing it, which the national basic curriculum asks for by the end of siklu 2. Choosing a convenient number helps again later with fractions, ratio and percent. <b>Extra challenge:</b> the questions about working together, meeting on a path and taking turns go beyond what most Grade 4 classes do. Note that question 1 needs [[f:1/3]] + [[f:1/4]]; supposing $12 lets your child solve it with whole numbers instead of a common denominator. Common mistakes: adding the times (3 h + 6 h) instead of the amounts done per hour; thinking "up by [[f:1/5]] then down by [[f:1/5]]" returns to the same price. Tip: put 12 beans on the table as the "whole" and act the story out. Then do it again with 24 beans. Getting the same answer twice is a powerful check.',
+};
+
+/* ---------- S3 helpers: plans of numbered stalls or seats, and grid maps ---------- */
+// A plan seen from above: rows fl[0]..fl[1] going up the page from the front, places un[0]..un[1] from left to right.
+// hi: [{f, u, c, lc}] highlighted places (fill c, row/place labels in colour lc). zone: {f0, f1, u0, u1, c} a shaded rectangle of places.
+// kind: 'stall' (awnings) or 'seat' (chairs; people sit in the zone). The front strip carries the word `front`.
+function plan({ x = 0, y = 0, fl = [2, 8], un = [9, 13], cw = 32, ch = 19, vd = 22, hi = [], zone = null, fs = 14, body = '#f6e7c4', caps = ['row', 'place'], kind = 'stall', front = '' } = {}) {
+  const nF = fl[1] - fl[0] + 1, nU = un[1] - un[0] + 1, W = nU * cw, Hb = nF * ch;
+  const cx = u => x + (u - un[0]) * cw, cy = f => y + (fl[1] - f) * ch;
+  const inZone = (f, u) => zone && f >= zone.f0 && f <= zone.f1 && u >= zone.u0 && u <= zone.u1;
+  const AW2 = ['#7fcfca', '#ffd27a', '#f7a593', '#a9d99a'];
+  let g = `<rect x="${x}" y="${y}" width="${W}" height="${Hb}" fill="${body}"/>`;
+  for (let f = fl[0]; f <= fl[1]; f++) for (let u = un[0]; u <= un[1]; u++) {
+    const X0 = cx(u), Y0 = cy(f), h = hi.find(p => p.f === f && p.u === u), z = inZone(f, u);
+    if (h || z) g += `<rect x="${X0 + 1}" y="${Y0 + 1}" width="${cw - 2}" height="${ch - 2}" rx="3" fill="${h ? h.c : zone.c}"/>`;
+    if (kind === 'seat') {
+      g += `<rect x="${X0 + cw / 2 - 7}" y="${Y0 + 3}" width="14" height="${ch - 6}" rx="3" fill="#fff" stroke="${INK}" stroke-width="1.4"/>`;
+      if (z) g += `<circle cx="${X0 + cw / 2}" cy="${Y0 + ch / 2}" r="${Math.min(5, ch / 2 - 3)}" fill="#a86f48" stroke="${INK}" stroke-width="1.4"/>`;
+    } else {
+      const c = h ? h.lc : AW2[(f * 3 + u) % 4], ax = X0 + 3, aw = cw - 6, ay = Y0 + 3, ah = ch - 7;
+      g += `<rect x="${ax}" y="${ay}" width="${aw}" height="${ah}" rx="2" fill="${c}" stroke="${INK}" stroke-width="1.2"/><path d="M${ax + aw / 3} ${ay} v${ah} M${ax + 2 * aw / 3} ${ay} v${ah}" stroke="#fff" stroke-width="1.6"/>`;
+    }
+  }
+  if (zone) g += `<rect x="${cx(zone.u0) - 2}" y="${cy(zone.f1) - 2}" width="${(zone.u1 - zone.u0 + 1) * cw + 4}" height="${(zone.f1 - zone.f0 + 1) * ch + 4}" rx="4" fill="none" stroke="#b54ac4" stroke-width="2.6" stroke-dasharray="7 4"/>`;
+  for (const p of hi) g += `<rect x="${cx(p.u)}" y="${cy(p.f)}" width="${cw}" height="${ch}" rx="3" fill="none" stroke="${p.lc}" stroke-width="3"/>`;
+  g += `<rect x="${x}" y="${y}" width="${W}" height="${Hb}" fill="none" ${S}/>`;
+  // front strip: the road to the entrance, or the stage
+  g += `<rect x="${x}" y="${y + Hb}" width="${W}" height="${vd}" fill="${kind === 'seat' ? '#c98b55' : '#cbb58a'}" ${S}/>${front ? `<text x="${x + W / 2}" y="${y + Hb + vd / 2 + 5}" text-anchor="middle" ${NF} font-size="13" fill="${INK}">${front}</text>` : ''}`;
+  // labels
+  const lab = (tx, ty, t, anc, col) => {
+    const w = fs * (t.length > 1 ? 1.4 : 1);
+    const bx = anc === 'end' ? tx - w + 2 : tx - w / 2;
+    return `${col ? `<rect x="${bx - 3}" y="${ty - fs + 1}" width="${w + 4}" height="${fs + 5}" rx="7" fill="${col}" opacity=".18"/>` : ''}<text x="${tx}" y="${ty}" text-anchor="${anc}" ${NF} font-size="${fs}" fill="${col || INK}">${t}</text>`;
+  };
+  for (let f = fl[0]; f <= fl[1]; f++) { const h = hi.find(p => p.f === f); g += lab(x - 8, cy(f) + ch / 2 + fs * .36, String(f), 'end', h && h.lc); }
+  for (let u = un[0]; u <= un[1]; u++) { const h = hi.find(p => p.u === u); g += lab(cx(u) + cw / 2, y + Hb + vd + fs + 4, String(u), 'middle', h && h.lc); }
+  if (caps) g += `<text x="${x - 4}" y="${y - 8}" text-anchor="end" ${NF} font-size="${fs - 1}" fill="#5a5266">${caps[0]}</text>
+    <text x="${x - 8}" y="${y + Hb + vd + fs + 4}" text-anchor="end" ${NF} font-size="${fs - 1}" fill="#5a5266">${caps[1]}</text>`;
+  return g;
+}
+
+// W×H grid, first quadrant. pts: [{x, y, t, c, at:'r'|'l'|'t'|'b', mark:'dot'|'x'}]
+function grid(W, Hh, { u = 38, pts = [], rects = [], path = null, guides = [], label = 'A coordinate grid', maxw, bg = '#fff', extra = '' } = {}) {
+  const L = 38, T = 28, R = 34, B = 34;
+  const X = i => L + i * u, Y = j => T + (Hh - j) * u;
+  let g = `<rect x="${X(0)}" y="${Y(Hh)}" width="${W * u}" height="${Hh * u}" fill="${bg}"/>`;
+  for (let i = 0; i <= W; i++) g += `<line x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(Hh)}" stroke="#c9d3e6" stroke-width="1.6"/>`;
+  for (let j = 0; j <= Hh; j++) g += `<line x1="${X(0)}" y1="${Y(j)}" x2="${X(W)}" y2="${Y(j)}" stroke="#c9d3e6" stroke-width="1.6"/>`;
+  if (typeof extra === 'function') g += extra(X, Y);
+  for (const r of rects) g += `<polygon points="${r.p.map(([a, b]) => `${X(a)},${Y(b)}`).join(' ')}" fill="${r.c}" fill-opacity="${r.o ?? .55}" stroke="${r.s || INK}" stroke-width="3" stroke-linejoin="round"/>`;
+  // axes
+  g += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(W) + 16}" y2="${Y(0)}" stroke="${INK}" stroke-width="3"/><path d="M${X(W) + 24} ${Y(0)} l-11 -6 v12z" fill="${INK}"/>
+    <line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(Hh) - 16}" stroke="${INK}" stroke-width="3"/><path d="M${X(0)} ${Y(Hh) - 24} l-6 11 h12z" fill="${INK}"/>
+    <text x="${X(W) + 22}" y="${Y(0) + 24}" text-anchor="middle" font-family="Lexend, sans-serif" font-style="italic" font-weight="800" font-size="17" fill="${INK}">x</text>
+    <text x="${X(0) + 16}" y="${Y(Hh) - 12}" text-anchor="middle" font-family="Lexend, sans-serif" font-style="italic" font-weight="800" font-size="17" fill="${INK}">y</text>`;
+  for (let i = 0; i <= W; i++) g += `<text x="${X(i)}" y="${Y(0) + 22}" text-anchor="middle" ${NF} font-size="15" fill="${INK}">${i}</text>`;
+  for (let j = 1; j <= Hh; j++) g += `<text x="${X(0) - 12}" y="${Y(j) + 5}" text-anchor="end" ${NF} font-size="15" fill="${INK}">${j}</text>`;
+  for (const [a, b] of guides) g += `<path d="M${X(a)} ${Y(0)} V${Y(b)} H${X(0)}" fill="none" stroke="#d6453a" stroke-width="2.4" stroke-dasharray="6 5"/>`;
+  if (path) {
+    g += `<polyline points="${path.map(([a, b]) => `${X(a)},${Y(b)}`).join(' ')}" fill="none" stroke="#b54ac4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
+    path.slice(1, -1).forEach(([a, b]) => { g += `<circle cx="${X(a)}" cy="${Y(b)}" r="3.5" fill="#b54ac4"/>`; });
+  }
+  for (const p of pts) {
+    const x = X(p.x), y = Y(p.y), c = p.c || '#f0523d';
+    if (p.mark === 'x') g += `<path d="M${x - 8} ${y - 8} l16 16 M${x + 8} ${y - 8} l-16 16" stroke="#d6453a" stroke-width="5" stroke-linecap="round"/>`;
+    else g += `<circle cx="${x}" cy="${y}" r="7" fill="${c}" ${S} stroke-width="2.4"/>`;
+    if (p.t) {
+      const at = p.at || 'r', fs = p.fs || 15;
+      const [tx, ty, anc] = at === 'r' ? [x + 12, y + 5, 'start'] : at === 'l' ? [x - 12, y + 5, 'end'] : at === 't' ? [x, y - 13, 'middle'] : [x, y + 24, 'middle'];
+      g += `<text x="${tx + (p.dx || 0)}" y="${ty + (p.dy || 0)}" text-anchor="${anc}" ${NF} font-size="${fs}" fill="${INK}" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">${p.t}</text>`;
+    }
+  }
+  const VW = L + W * u + R, VH = T + Hh * u + B;
+  return svg(`0 0 ${VW} ${VH}`, g, label, `style="max-width:${maxw || VW}px"`);
+}
+// A made-up reef near Atauro, a simplified grid map
+const REEF = [{ x: 2, y: 5, t: 'Turtle', c: '#5ab14a' }, { x: 3, y: 6, t: 'Octopus', c: '#b54ac4' }, { x: 6, y: 3, t: 'Coral', c: '#f0523d', at: 't' }, { x: 5, y: 1, t: 'Crab', c: '#ffb81c' }, { x: 1, y: 2, t: 'Boat', c: '#a86f3f' }];
+const reefMap = () => grid(8, 6, { pts: REEF, bg: '#d9f1fa', label: 'Reef map: Turtle (2, 5), Octopus (3, 6), Coral (6, 3), Crab (5, 1), Boat (1, 2)', maxw: 420 });
+// A made-up hill town
+const TOWN = [{ x: 1, y: 1, t: 'Bus stop', c: '#b54ac4' }, { x: 1, y: 6, t: 'Church', c: '#a86f3f' }, { x: 4, y: 4, t: 'School', c: '#f0523d', at: 't' }, { x: 6, y: 6, t: 'Clinic', c: '#3fa7d6' }, { x: 5, y: 1, t: 'Market', c: '#ffb81c' }, { x: 8, y: 2, t: 'Football field', c: '#5ab14a', at: 'l' }];
+const townMap = (opts = {}) => grid(9, 7, { u: 38, pts: TOWN, bg: '#f6f1dc', label: 'Grid map of a made-up town: Bus stop (1, 1), Church (1, 6), School (4, 4), Clinic (6, 6), Market (5, 1), Football field (8, 2)', maxw: 460, ...opts });
+// Tomás's village in the explore: his house (1, 1), school (4, 3), church (3, 4)
+const VILLAGE = [{ x: 1, y: 1, t: 'House', c: '#ffb81c', at: 't' }, { x: 4, y: 3, t: 'School', c: '#f0523d' }, { x: 3, y: 4, t: 'Church', c: '#3fa7d6', at: 't' }];
+const villageMap = (opts = {}) => grid(6, 5, { pts: VILLAGE, bg: '#f2fbef', label: 'Map of the village: House (1, 1), School (4, 3), Church (3, 4)', maxw: 320, ...opts });
+
+const COUSIN = { name: 'Ermelinda', skin: '#9c6240', hair: 'ponytail', hairC: '#1d1716', shirt: '#b54ac4', bottom: '#1d1a2b' };
+// Explore scene: Tomás's cousin Ermelinda at the stall in row 12, place 5, instead of row 5, place 12
+function stallScene() {
+  return svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#dff3fb"/>
+    <path d="M0 128 q70 -44 150 -16 t190 -14 v80 h-340z" fill="#8cc79a"/>${A.palm(318, 172, .95)}
+    <path d="M0 164 h340 v116 q0 20 -20 20 h-300 q-20 0 -20 -20z" fill="#ecd6a6"/>
+    <path d="M24 250 v-140 M160 250 v-140" ${S} stroke-width="7"/><path d="M24 250 v-140 M160 250 v-140" stroke="#c98b55" stroke-width="3.5"/>
+    <path d="M10 112 q82 -26 164 0 l-8 14 q-74 -20 -148 0z" fill="#3fa7d6" ${S}/>
+    ${kid({ name: 'Uncle', skin: '#a86f48', hair: 'short', hairC: '#9a9a9a', shirt: '#fff', bottom: '#5d6b88' }, { x: 66, y: 146, s: .72 })}
+    <rect x="18" y="200" width="148" height="52" fill="#c98b55" ${S}/><path d="M18 212 h148" stroke="#a86f3f" stroke-width="2.4"/>
+    ${[98, 122, 146].map((x, i) => `<path d="M${x - 11} 200 q0 -${20 + i * 2} 11 -${22 + i * 2} q11 2 11 ${22 + i * 2}z" fill="#fff" ${S} stroke-width="2.2"/>`).join('')}
+    <rect x="30" y="216" width="124" height="28" rx="6" fill="#fff" ${S} stroke-width="2.4"/><text x="92" y="235" text-anchor="middle" ${HF} font-size="15" fill="${INK}">Row 12, Place 5</text>
+    ${kid(COUSIN, { x: 232, y: 146, s: .86, pose: 'think', mood: 'think', flip: true })}
+    <path d="M272 246 q-6 -34 10 -40 h20 q16 6 10 40z" fill="#d9b172" ${S}/><path d="M280 206 q12 6 24 0" fill="none" ${S} stroke-width="2.4"/><text x="292" y="232" text-anchor="middle" ${HF} font-size="9" fill="${INK}">COFFEE</text>
+    <path d="M120 10 h196 q12 0 12 12 v36 q0 12 -12 12 h-196 q-12 0 -12 -12 v-36 q0 -12 12 -12z" fill="#fff" ${S}/>
+    <circle cx="224" cy="80" r="5" fill="#fff" ${S} stroke-width="2"/><circle cx="228" cy="93" r="3.5" fill="#fff" ${S} stroke-width="2"/>
+    <text x="218" y="35" text-anchor="middle" ${NF} font-size="14" fill="${INK}">Tomás said 5 and 12…</text>
+    <text x="218" y="57" text-anchor="middle" ${HF} font-size="16" fill="#8f2f9e">so this must be it!</text>`, 'Tomás\'s cousin Ermelinda with a sack of coffee at a salt stall marked Row 12, Place 5, looking puzzled');
+}
+
+/* ===================== Maths Story: Two Numbers, One Place ===================== */
+const TEAL = { c: '#8fdcd3', lc: '#0f7a73' }, CORAL = { c: '#ffb0a6', lc: '#d6453a' };
+const S3 = {
+  id: 'S3',
+  title: 'Two Numbers, One Place',
+  intro: 'At a big fair in Dili, the coffee stall of Tomás\'s family is in <b>Row 5, Place 12</b>. His cousin went to <b>Row 12, Place 5</b> instead! Find out why one place needs <b>two numbers</b>, and why their <b>order</b> matters so much.',
+  skills: ['Order matters', 'Grids and coordinates', 'Area on a grid'],
+  art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#dff1e2"/>
+    ${plan({ x: 52, y: 26, fl: [2, 8], un: [9, 13], cw: 32, ch: 19, vd: 14, hi: [{ f: 5, u: 12, ...CORAL }], fs: 13, caps: null })}
+    <rect x="216" y="12" width="136" height="34" rx="12" fill="#fff" ${S}/>
+    <text x="284" y="35" text-anchor="middle" ${HF} font-size="16" fill="#d6453a">Row 5, Place 12</text>
+    <path d="M240 48 q-12 26 -52 38" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+    <path d="M240 48 q-12 26 -52 38" fill="none" stroke="#d6453a" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M183 88 l14 -1 l-6 -10z" fill="#d6453a" stroke="#d6453a" stroke-width="2" stroke-linejoin="round"/>
+    <text x="30" y="20" text-anchor="middle" ${NF} font-size="13" fill="#5a5266">row</text><text x="28" y="190" text-anchor="middle" ${NF} font-size="13" fill="#5a5266">place</text>
+    ${leo({ x: 298, y: 122, s: .6, pose: 'wave' })}`, 'Part of a plan of a fair, with numbered rows and places; the stall in row 5, place 12 is highlighted'),
+  explore: {
+    title: 'The Story: The Wrong Stall',
+    setup: 'Tomás\'s family has come down from Ermera to sell coffee at a big fair in Dili. The stalls stand in long rows, and every stall has a row number and a place number. Tomás\'s cousin <b>Ermelinda</b> is bringing one more sack of coffee. Tomás tells her on the phone: <b>Row 5, Place 12</b>. A few minutes later she calls him… from <b>Row 12</b>!',
+    art: stallScene,
+    steps: [
+      { who: 'arjun', mood: 'think', text: 'Ermelinda remembered the numbers 5 and 12, but she went to <b>Row 12, Place 5</b>. A man was selling salt there! He was very kind and showed her the way back to Row 5.' },
+      { who: 'leo', text: 'Same two numbers, but a <b>different stall</b>! Here the first number is the <b>row</b>, counted from the entrance. The second number is the <b>place</b> in that row, counted from the left. Look at the plan of the fair, seen from above.',
+        art: () => svg('0 0 300 302', `${plan({ x: 46, y: 24, fl: [1, 12], un: [1, 12], cw: 20, ch: 16, vd: 18, front: 'entrance', hi: [{ f: 5, u: 12, ...TEAL }, { f: 12, u: 5, ...CORAL }], fs: 13 })}
+          <rect x="16" y="264" width="14" height="12" rx="3" fill="${TEAL.lc}"/><text x="36" y="275" ${NF} font-size="13" fill="${TEAL.lc}">Row 5, Place 12: Tomás ✓</text>
+          <rect x="16" y="284" width="14" height="12" rx="3" fill="${CORAL.lc}"/><text x="36" y="295" ${NF} font-size="13" fill="${CORAL.lc}">Row 12, Place 5: the salt stall</text>`,
+        'A plan of the fair with rows 1 to 12 and places 1 to 12. Row 5, Place 12 and Row 12, Place 5 are far apart', 'style="max-width:320px"') },
+      { who: 'chloe', text: 'So <b>one place needs two numbers</b>, and everybody must agree which number comes <b>first</b>. Swap them and you end up somewhere else. It is like a chair at a concert: Row 3, Seat 8 is not Row 8, Seat 3!' },
+      { who: 'leo', text: 'On a <b>grid map</b>, maths has one fixed rule: <b>ACROSS first, then UP</b>. Careful! The address at the fair goes the other way round: it gives the row (the <b>up</b> number on the plan) first.',
+        art: () => tbl(['', '1st', '2nd'], [['Stall', 'row&nbsp;5<br>(up)', 'place&nbsp;12<br>(across)'], ['Grid<br>(4,&nbsp;3)', H('4<br>across'), H('3<br>up')]], 'On a maths grid, always say across first, then up.', true) },
+      { who: 'weiming', text: 'Here is a grid map of Tomás\'s village. Start at the corner <b>(0, 0)</b>. Go <b>4 squares across</b>, then <b>3 squares up</b>: that is the school, at <b>(4, 3)</b>. The church is at <b>(3, 4)</b>. The same numbers swapped, a different place, just like Ermelinda\'s mix-up!',
+        art: () => villageMap({ guides: [[4, 3]] }) },
+      { who: 'aisyah', text: 'To walk from the house at (1, 1) to the school at (4, 3) along the paths, Tomás goes 4 − 1 = <b>3 squares across</b> and 3 − 1 = <b>2 squares up</b>. The shortest walk is 3 + 2 = <b>5 squares</b>. Any route that never turns back is just as short.',
+        art: () => villageMap({ path: [[1, 1], [4, 1], [4, 3]] }) },
+      { who: 'leo', mood: 'teach', text: 'Grids help with shapes too. A new school garden from (2, 1) to (5, 3) is 5 − 2 = 3 squares long and 3 − 1 = 2 squares wide, so it covers 3 × 2 = <b>6 squares</b>. Pairs of numbers like (4, 3) are called <b>coordinates</b>. Maps, games and graphs all use them!',
+        art: () => grid(6, 4, { rects: [{ p: [[2, 1], [5, 1], [5, 3], [2, 3]], c: '#ffb81c' }], pts: [{ x: 2, y: 1, t: '(2, 1)', at: 'b', c: INK }, { x: 5, y: 3, t: '(5, 3)', at: 't', c: INK }], bg: '#f2fbef', label: 'A rectangle from (2, 1) to (5, 3) covering 6 squares', maxw: 320 }) },
+    ],
+  },
+  keys: [
+    { title: 'Two numbers, one place', text: 'One place needs <b>two</b> numbers, and the <b>order</b> matters. Row 5, Place 12 and Row 12, Place 5 are different stalls; (4, 3) and (3, 4) are different points.' },
+    { title: 'Across first, then up', text: 'On a grid, (5, 2) means go 5 squares <b>across</b> from (0, 0), then 2 squares <b>up</b>. (An address with rows is different: the row comes before the place.)' },
+    { title: 'Moving on a grid', text: 'Moving right adds to the first number; moving up adds to the second. Left and down take away. Shortest grid distance = squares across + squares up or down.' },
+    { title: 'Rectangles on a grid', text: 'Length = difference of the across numbers. Width = difference of the up numbers. Area = length × width; perimeter = 2 × (length + width).' },
+  ],
+  practice: [
+    { id: 'a', level: 1, type: 'mcq', prompt: 'Here is one side of another <b>fair</b>, seen from above. Row 1 is next to the entrance, and the places are numbered from left to right. Tia Bui\'s tais stall is in <b>Row 4, Place 16</b> (marked). Tiu Mau\'s stall has the same place number, but it is <b>one row further from the entrance</b>. What is the address of Tiu Mau\'s stall?',
+      art: svg('0 0 250 230', plan({ x: 58, y: 28, fl: [1, 8], un: [14, 18], cw: 34, ch: 18, vd: 20, front: 'entrance', hi: [{ f: 4, u: 16, ...CORAL }] }), 'Part of a fair: rows 1 to 8, places 14 to 18, with Row 4, Place 16 marked', 'style="max-width:320px"'),
+      options: ['Row 5, Place 16', 'Row 4, Place 17', 'Row 16, Place 5', 'Row 3, Place 16'], answer: 0,
+      hint: 'Same place, one row further away. Which number changes, and does it get bigger or smaller?',
+      solution: ['In Row 4, Place 16, the first number is the <b>row</b> (4) and the second is the <b>place</b> (16).', 'Row 1 is next to the entrance, so one row further away means row 4 + 1 = 5. The place stays 16.', 'Tiu Mau\'s stall is in <b>Row 5, Place 16</b>.', 'Row 4, Place 17 is next door in the same row. Row 3, Place 16 is one row nearer to the entrance. Row 16, Place 5 swaps the numbers, and Row 16 is not even on this plan!'] },
+    { id: 'b', level: 1, type: 'mcq', prompt: 'Nino drew a simple grid map of a reef near <b>Atauro</b>. What is at <b>(6, 3)</b>?',
+      art: reefMap(),
+      options: ['Octopus', 'Coral', 'Crab', 'Turtle'], answer: 1,
+      hint: 'Start at (0, 0). Go 6 squares across first, then 3 squares up.',
+      solution: ['(6, 3) means 6 across, then 3 up.', 'That point is the <b>Coral</b>.', 'The Octopus is at (3, 6): 3 across and 6 up. Mixing up the order takes you to the wrong place!'] },
+    { id: 'c', level: 1, type: 'blanks', prompt: 'Use the same reef map. What are the coordinates of the <b>Crab</b>?',
+      art: reefMap(),
+      template: 'Crab: ( {0} , {1} )', blanks: [{ answer: 5, size: 'sm' }, { answer: 1, size: 'sm' }],
+      hint: 'From the Crab, look straight down to read the across number, then straight left to read the up number.',
+      solution: ['Straight down from the Crab, the across number is 5.', 'Straight left, the up number is 1.', 'The Crab is at <b>(5, 1)</b>. Across first, then up.'] },
+    { id: 'd', level: 2, type: 'blanks', prompt: 'Zélia\'s class drew a grid map of a <b>made-up town</b> in the hills. A visitor gets off the bus at the <b>Bus stop</b>. She walks <b>3 squares right</b> and then <b>3 squares up</b>. What are the coordinates of the place she reaches?',
+      art: townMap(),
+      template: 'She reaches ( {0} , {1} )', blanks: [{ answer: 4, size: 'sm' }, { answer: 4, size: 'sm' }],
+      hint: 'The Bus stop is at (1, 1). Moving right adds to the first number; moving up adds to the second.',
+      solution: ['The Bus stop is at (1, 1).', '3 squares right: 1 + 3 = 4. 3 squares up: 1 + 3 = 4.', 'She reaches <b>(4, 4)</b>, which is the School.'] },
+    { id: 'e', level: 2, type: 'blanks', prompt: 'On the same town map, each square is <b>100 m</b> wide. The roads run only along the grid lines. After Mass, some children go to play football. What is the <b>shortest</b> walking distance from the <b>Church</b> to the <b>Football field</b>?',
+      art: townMap(),
+      template: '{0} m', blanks: [{ answer: 1100 }],
+      hint: 'Find the coordinates of both places. How many squares across and how many squares down?',
+      solution: ['The Church is at (1, 6) and the Football field is at (8, 2).', 'Across: 8 − 1 = 7 squares. Down: 6 − 2 = 4 squares.', 'Any shortest path along the grid lines has 7 + 4 = 11 squares (the purple path is one of them).', townMap({ path: [[1, 6], [1, 3], [8, 3], [8, 2]] }), '11 × 100 m = <b>1100 m</b>.'] },
+    { id: 'f', level: 2, type: 'blanks', prompt: 'A new vegetable plot in a school garden in Maubisse is the rectangle PQRS on this grid. Each square is <b>1 m</b> by <b>1 m</b>. Find the <b>area</b> and the <b>perimeter</b> of the plot.',
+      art: grid(8, 5, { rects: [{ p: [[2, 1], [7, 1], [7, 4], [2, 4]], c: '#9edcaa' }], pts: [{ x: 2, y: 1, t: 'P (2, 1)', at: 'b', c: INK }, { x: 7, y: 1, t: 'Q (7, 1)', at: 'b', c: INK }, { x: 7, y: 4, t: 'R (7, 4)', at: 't', c: INK }, { x: 2, y: 4, t: 'S (2, 4)', at: 't', c: INK }], label: 'Rectangle P (2, 1), Q (7, 1), R (7, 4), S (2, 4)', maxw: 400 }),
+      template: 'Area = {0} m² &nbsp;&nbsp; Perimeter = {1} m', blanks: [{ answer: 15, size: 'sm' }, { answer: 16, size: 'sm' }],
+      hint: 'Length = difference of the across numbers of P and Q. Width = difference of the up numbers of Q and R.',
+      solution: ['Length PQ: 7 − 2 = 5 m. Width QR: 4 − 1 = 3 m.', 'Area = 5 × 3 = <b>15 m²</b> (count the squares to check!).', 'Perimeter = 5 + 3 + 5 + 3 = <b>16 m</b>.'] },
+    { id: 'g', level: 3, type: 'blanks', prompt: 'For the ceremony on <b>28 November</b>, chairs stand in rows in front of a stage. On the right-hand side there are rows <b>1 to 12</b>, with seats numbered <b>41 to 46</b> in every row. A school choir fills all the seats of one rectangle. One corner of the rectangle is <b>Row 3, Seat 42</b>, and the opposite corner is <b>Row 10, Seat 45</b>. How many rows and how many seats in each row does the choir fill? How many singers are there?',
+      template: '{0} rows &nbsp;&nbsp; {1} seats in each row &nbsp;&nbsp; {2} singers', blanks: [{ answer: 8, size: 'sm' }, { answer: 4, size: 'sm' }, { answer: 32 }],
+      hint: 'Write out the rows from 3 to 10 and count them. Do the same for the seats from 42 to 45. Careful: 10 − 3 does not count the rows!',
+      solution: ['In Row 3, Seat 42 and Row 10, Seat 45, the first numbers are rows and the second numbers are seats.', 'Rows: 3, 4, 5, 6, 7, 8, 9, 10. That is 10 − 3 + 1 = <b>8 rows</b>. (10 − 3 = 7 only counts the steps <i>between</i> row 3 and row 10.)', 'Seats: 42, 43, 44, 45. That is 45 − 42 + 1 = <b>4 seats</b> in each row.',
+        svg('0 0 300 264', plan({ x: 50, y: 26, fl: [1, 12], un: [41, 46], cw: 34, ch: 16, vd: 18, kind: 'seat', front: 'stage', caps: ['row', 'seat'], zone: { f0: 3, f1: 10, u0: 42, u1: 45, c: '#ffe08a' }, hi: [{ f: 3, u: 42, ...CORAL }, { f: 10, u: 45, ...CORAL }] }), 'A plan of the seats: the choir fills a rectangle 4 seats wide and 8 rows deep, from Row 3, Seat 42 to Row 10, Seat 45', 'style="max-width:300px"'),
+        'Singers: 8 × 4 = <b>32</b>.', 'Every seat has its own number, so we count the numbers from one end to the other, including both ends.'] },
+    { id: 'h', level: 3, type: 'blanks', prompt: 'Lenu goes for a swim on a grid map of the sea. It starts from the beach at (0, 0) and swims <b>3 right</b>, <b>4 up</b>, <b>2 right</b>, <b>1 down</b> and then <b>4 left</b>. Where does it stop? Then it must go back to (0, 0) along the grid lines. What is the shortest distance back, in squares?',
+      art: grid(6, 5, { pts: [{ x: 0, y: 0, t: 'Start', at: 'r', dy: -14, c: '#5ab14a' }], bg: '#d9f1fa', label: 'A grid map of the sea, with Lenu starting at (0, 0)', maxw: 320 }),
+      template: 'It stops at ( {0} , {1} ). Shortest way back: {2} squares.', blanks: [{ answer: 1, size: 'sm' }, { answer: 3, size: 'sm' }, { answer: 4, size: 'sm' }],
+      hint: 'Keep track of both numbers after each move. Right and left change the first number; up and down change the second.',
+      solution: ['(0, 0) → 3 right → (3, 0) → 4 up → (3, 4) → 2 right → (5, 4) → 1 down → (5, 3) → 4 left → <b>(1, 3)</b>.',
+        grid(6, 5, { path: [[0, 0], [3, 0], [3, 4], [5, 4], [5, 3], [1, 3]], pts: [{ x: 0, y: 0, t: 'Start', at: 'r', dy: -14, c: '#5ab14a' }, { x: 1, y: 3, t: 'Stop (1, 3)', at: 't', dx: 10, c: '#f0523d' }], bg: '#d9f1fa', label: 'Lenu\'s path ends at (1, 3)', maxw: 320 }),
+        'To get back from (1, 3): 1 square left and 3 squares down.', 'Shortest distance back = 1 + 3 = <b>4 squares</b>.'] },
+    { id: 'i', level: 3, type: 'blanks', prompt: 'Near <b>Maliana</b>, a rectangular rice field (green) has opposite corners at (1, 1) and (7, 5). A square fish pond (blue) with corners (3, 2), (5, 2), (5, 4) and (3, 4) lies inside the field. Each square is <b>10 m</b> by <b>10 m</b>. What is the area planted with <b>rice</b> (the field without the pond)?',
+      art: grid(8, 6, { rects: [{ p: [[1, 1], [7, 1], [7, 5], [1, 5]], c: '#9edcaa' }, { p: [[3, 2], [5, 2], [5, 4], [3, 4]], c: '#8cc9ff', o: 1 }], label: 'A rice field from (1, 1) to (7, 5) with a square pond from (3, 2) to (5, 4)', maxw: 400 }),
+      template: '{0} m²', blanks: [{ answer: 2000 }],
+      hint: 'First count the grid squares: field squares minus pond squares. Then remember each square is 10 m × 10 m = 100 m².',
+      solution: ['Field: (7 − 1) × (5 − 1) = 6 × 4 = 24 squares.', 'Pond: (5 − 3) × (4 − 2) = 2 × 2 = 4 squares.', 'Rice: 24 − 4 = 20 squares.', 'Each square is 10 m × 10 m = 100 m², so the rice covers 20 × 100 = <b>2000 m²</b>.'] },
+  ],
+  adult: 'Curriculum link: shape, space and measurement; builds careful reading of maps and plans. The page needs whole numbers up to 12, plus the <b>area and perimeter</b> of a rectangle in questions 6 and 9. The story starts from an address with two numbers, a row and a place, and shows that swapping them gives a different place. It then moves to grid maps, where the fixed order is <b>across first, then up</b>. These number pairs are called <b>coordinates</b>. Please point out the one trap on purpose: a row-and-place address gives the <i>up</i> number first, while a maths grid always gives the <i>across</i> number first. The fairs, the town and the reef are made up. <b>Extra challenge:</b> questions 5, 7 and 8. Common mistakes: writing the up number first, e.g. (3, 6) for (6, 3); counting dots instead of squares when finding lengths; and in question 7, using 10 − 3 = 7 for the number of rows from 3 to 10 (there are 8, because both ends count). Tip: draw a grid on the ground with a stick, number the lines, and hide a stone under a leaf. One person says two numbers, the other finds the point. Then swap the two numbers and look where you end up.',
+};
+
+// Keep points such as (4, 3) on one line in S3's text (SVG pictures and MCQ options are left alone).
+{
+  const nw = x => typeof x === 'string' && !/^\s*<svg/.test(x) ? x.replace(/\(\d+, \d+\)/g, m => `<span style="white-space:nowrap">${m}</span>`) : x;
+  S3.intro = nw(S3.intro); S3.explore.setup = nw(S3.explore.setup); S3.adult = nw(S3.adult);
+  for (const st of S3.explore.steps) st.text = nw(st.text);
+  for (const k of S3.keys) k.text = nw(k.text);
+  for (const q of S3.practice) { q.prompt = nw(q.prompt); q.hint = nw(q.hint); q.solution = Array.isArray(q.solution) ? q.solution.map(nw) : nw(q.solution); }
+}
+for (const t of [t21, t22, S3]) for (const st of t.explore.steps) if (st.art) { const f = st.art; st.art = () => fit(f()); }
+for (const t of [t21, t22, S3]) for (const q of t.practice) if (Array.isArray(q.solution))
+  q.solution = q.solution.reduce((acc, x) => { if (/^\s*<(svg|table|div)/.test(x) && acc.length) acc[acc.length - 1] += fit(x); else acc.push(x); return acc; }, []);
+
+export default { t21, t22, S3 };
