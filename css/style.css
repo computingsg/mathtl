@@ -96,7 +96,7 @@ main{max-width:1120px;margin:0 auto;padding:26px clamp(14px,4vw,32px) 70px}
 .level-switch a:hover{background:#ffb81c}
 .level-switch a.on{background:var(--lv);color:#fff}
 .grade-hero{display:grid;grid-template-columns:1.2fr 1fr;border:3px solid var(--ink);border-radius:var(--radius);background:var(--lv);box-shadow:var(--shadow)}
-.grade-pic{position:relative;border-right:3px solid var(--ink);min-width:0;aspect-ratio:16/10}
+.grade-pic{position:relative;border-right:3px solid var(--ink);min-width:0;min-height:360px}
 .grade-pic>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero-leo{position:absolute;right:-34px;bottom:-24px;width:25%;max-width:140px;z-index:1}
 .hero-leo svg{display:block;width:100%;height:auto}
@@ -148,7 +148,7 @@ main{max-width:1120px;margin:0 auto;padding:26px clamp(14px,4vw,32px) 70px}
 .section{margin-top:44px}
 
 @media (max-width:860px){
-  .grade-hero{grid-template-columns:1fr}.grade-pic{border-right:0;border-bottom:3px solid var(--ink)}
+  .grade-hero{grid-template-columns:1fr}.grade-pic{min-height:0;aspect-ratio:16/9;border-right:0;border-bottom:3px solid var(--ink)}
   .hero-leo{right:10px;bottom:-34px;width:23%}.grade-txt{padding:26px 18px 22px}
   .band{grid-template-columns:auto 1fr;padding:0 0 24px;gap:0 14px;align-items:start}
   .band img{grid-column:1/-1;grid-row:1;height:auto;aspect-ratio:2/1;min-height:0;border-left:0!important;border-bottom:3px solid var(--ink)}
