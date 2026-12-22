@@ -54,7 +54,7 @@ function shell() {
   });
   nav.append(box);
   const foot = document.querySelector('.foot');
-  foot.innerHTML = `<p>${tr('Free maths-thinking practice for children in Timor-Leste, Grade 1 to Grade 6. The questions and stories are set in Timor-Leste. Pictures are AI-generated; Lenu the sea turtle and all the maths drawings are made by hand in code.')}</p>
+  foot.innerHTML = `<p>${tr('Free maths-thinking practice for children in Timor-Leste, Grade 1 to Grade 6. The questions and stories are set in Timor-Leste. Pictures are AI-generated; Lenu the sea turtle and all the maths drawings are drawn in code.')}</p>
   <p>${tr('Adapted from {0} by ComputingSG · Progress is saved on this device only.', '<a href="https://github.com/computingsg/mathsg" rel="noopener">SG Maths Thinkers</a>')}</p>`;
 }
 shell();

@@ -100,7 +100,7 @@ export const TET = {
   "Grade 4": "Klase 4",
   "Grade 5": "Klase 5",
   "Grade 6": "Klase 6",
-  "Free maths-thinking practice for children in Timor-Leste, Grade 1 to Grade 6. The questions and stories are set in Timor-Leste. Pictures are AI-generated; Lenu the sea turtle and all the maths drawings are made by hand in code.": "Pratika hanoin matemátika, gratuita, ba labarik sira iha Timor-Leste, Klase 1 to'o Klase 6. Pergunta no istória sira akontese iha Timor-Leste. Dezeñu boot sira halo ho IA; Lenu, lenuk tasi nian, no dezeñu matemátika hotu halo ho liman iha kódigu.",
+  "Free maths-thinking practice for children in Timor-Leste, Grade 1 to Grade 6. The questions and stories are set in Timor-Leste. Pictures are AI-generated; Lenu the sea turtle and all the maths drawings are drawn in code.": "Pratika hanoin matemátika, gratuita, ba labarik sira iha Timor-Leste, Klase 1 to'o Klase 6. Pergunta no istória sira akontese iha Timor-Leste. Dezeñu boot sira halo ho IA; Lenu, lenuk tasi nian, no dezeñu matemátika hotu halo ho kódigu.",
   "Adapted from {0} by ComputingSG · Progress is saved on this device only.": "Adapta hosi {0}, ComputingSG nian · Ita-nia progresu rai de'it iha aparellu ida-ne'e.",
   "Choose a grade": "Hili klase",
   "All grades": "Klase hotu",
