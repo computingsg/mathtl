@@ -5,6 +5,13 @@ import { svg, ink as INK } from '../art.js';
 import { bars } from './chart.js';
 const F = 'font-family="Lexend, sans-serif" font-weight="700"';
 const DYE = { r: '#d7263d', y: '#ffb81c', k: '#1d1a2b', t: '#0b8f8c', o: '#b54ac4', g: '#5ab14a', w: '#ffffff' };
+// Every dye has its own mark as well, so a child who cannot tell the colours apart can still read a pattern. The marks
+// look the same in a mirror, because some questions fold the cloth.
+const MARK = {
+  r: 'M0 -7L7 0L0 7L-7 0Z', y: 'M-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z', k: 'M-7 -3H7M-7 3H7',
+  t: 'M-3 -7V7M3 -7V7', o: 'M-6 -6L6 6M6 -6L-6 6', g: 'M-6 -6H6V6H-6Z',
+};
+const mark = (c, x, y) => MARK[c] ? `<path d="${MARK[c]}" transform="translate(${x} ${y})" fill="none" stroke="${c === 'y' || c === 'g' ? INK : '#fff'}" stroke-width="2.2"/>` : '';
 const text = (x, y, s, size = 14) => `<text x="${x}" y="${y}" text-anchor="middle" ${F} font-size="${size}" fill="${INK}">${s}</text>`;
 
 // A piece of cloth with upright stripes. seq: colour letters, '?' = a stripe the child has to find. marks: numbers under the stripes.
@@ -16,6 +23,7 @@ function cloth(seq, label, { marks = false, fold = null } = {}) {
     g += `<rect x="${x}" y="14" width="${w}" height="${H}" fill="${c === '?' ? '#fff' : DYE[c]}" stroke="${INK}" stroke-width="2.5"/>`;
     for (let k = 5; k < w; k += 10) g += `<path d="M${x + k} 14v-9M${x + k} ${14 + H}v9" stroke="${INK}" stroke-width="2"/>`;
     if (c === '?') g += text(x + w / 2, 74, '?', 24);
+    else for (const y of [34, 64, 94]) g += mark(c, x + w / 2, y);
     if (marks) g += text(x + w / 2, H + 42, i + 1, 13);
   });
   if (fold !== null) g += `<path d="M${10 + fold * w} 0V${H + 28}" stroke="#fff" stroke-width="8"/><path d="M${10 + fold * w} 0V${H + 28}" stroke="${INK}" stroke-width="4" stroke-dasharray="8 6"/>`;
@@ -28,7 +36,7 @@ function squares(rows, label, { v = null, h = null } = {}) {
   let g = '';
   rows.forEach((r, i) => {
     g += text(16, 36 + i * c + 22, i + 1, 13);
-    [...r].forEach((k, j) => { g += `<rect x="${32 + j * c}" y="${36 + i * c}" width="${c}" height="${c}" fill="${k === '.' ? '#fff' : DYE[k]}" stroke="${INK}" stroke-width="1.6"/>`; });
+    [...r].forEach((k, j) => { g += `<rect x="${32 + j * c}" y="${36 + i * c}" width="${c}" height="${c}" fill="${k === '.' ? '#fff' : DYE[k]}" stroke="${INK}" stroke-width="1.6"/>${mark(k, 32 + j * c + c / 2, 36 + i * c + c / 2)}`; });
   });
   for (let j = 0; j < n; j++) g += text(32 + j * c + c / 2, 27, j + 1, 13);
   if (v !== null) g += `<path d="M${32 + v * c} 30V${H - 4}" stroke="#d7263d" stroke-width="4" stroke-dasharray="8 6"/>`;
@@ -79,7 +87,7 @@ export default {
     },
     keys: [
       { title: 'The part that repeats', text: 'Find the small part that comes again and again.' },
-      { title: 'What comes next?', text: 'Say the pattern aloud. Your ears will help you.' },
+      { title: 'What comes next?', text: 'Say the pattern aloud and clap once for each stripe. Your ears will help you.' },
       { title: 'Check it', text: 'Start at the first stripe again and touch each one.' },
     ],
     practice: [
@@ -100,7 +108,7 @@ export default {
       { id: 'h', level: 3, type: 'blanks', think: 'error', prompt: 'Nino wants red, yellow, black again and again. One time he mixes up two stripes. What is the number of the <b>first</b> wrong stripe?', art: cloth('rykrykrky', 'Striped cloth: red, yellow, black, red, yellow, black, red, black, yellow', { marks: true }), template: 'Stripe {0}', blanks: [{ answer: 8 }],
         hint: 'Read the stripes in threes.', solution: ['Stripes 1 to 6 are right. Stripe 7 is red. That is right too.', 'Stripe 8 is black, but it should be yellow. The answer is <b>8</b>.'] },
     ],
-    adult: 'Look for patterns in cloth, baskets and mats at home, and let your child say them aloud. The striped cloths on this page are invented for practice. Real tais patterns belong to families and districts, and an older weaver may tell you what they mean.',
+    adult: '<b>Before naming colours:</b> ask your child to point to the smallest part that repeats, clap it, and say what comes next. Each colour also has its own small mark (red: diamond, yellow: circle, black: two lines), so a child who finds colours hard to tell apart can follow the marks.<br><b>At home:</b> look for patterns in cloth, baskets and mats, and let your child say them aloud. The striped cloths on this page are invented for practice. Real tais patterns belong to families and districts, and an older weaver may tell you what they mean.',
   },
 
   p2T1: {

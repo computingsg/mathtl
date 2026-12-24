@@ -13,7 +13,7 @@
  "p1T1|keys.0.title": "Parte ne'ebé repete",
  "p1T1|keys.0.text": "Buka parte ki'ik ne'ebé mosu fali beibeik.",
  "p1T1|keys.1.title": "Saida mak tuirmai?",
- "p1T1|keys.1.text": "Dehan padraun ho lian maka'as. Ita nia tilun sei ajuda.",
+ "p1T1|keys.1.text": "Dehan padraun ho lian maka'as no basa liman dala ida ba riska ida-idak. Ita nia tilun sei ajuda.",
  "p1T1|keys.2.title": "Verifika",
  "p1T1|keys.2.text": "Hahú fali iha riska dahuluk no kona riska ida-idak ho liman-fuan.",
  "p1T1|practice.0.prompt": "Kór saida mak tuirmai?",
@@ -62,5 +62,5 @@
  "p1T1|practice.7.hint": "Lee riska sira tolu-tolu.",
  "p1T1|practice.7.solution.0": "Riska 1 to'o 6 loos. Riska 7 mean. Ne'e mós loos.",
  "p1T1|practice.7.solution.1": "Riska 8 metan, maibé tenke kinur. Resposta mak <b>8</b>.",
- "p1T1|adult": "Buka padraun iha hena, raga no biti iha uma, no husu labarik dehan ho lian maka'as. Hena ho riska iha pájina ne'e kria de'it ba pratika. Padraun tais loos pertense ba família no munisípiu, no ema boot ne'ebé soru tais karik bele konta ninia signifikadu."
+ "p1T1|adult": "<b>Molok temi kór:</b> husu labarik hatudu parte ki'ik liu ne'ebé repete, basa liman tuir parte ne'e, no dehan saida mak tuirmai. Kór ida-idak mós iha nia marka ki'ik (mean: lozangu, kinur: sírkulu, metan: liña rua), nune'e labarik ne'ebé susar atu haree kór la hanesan bele tuir marka.<br><b>Iha uma:</b> buka padraun iha hena, raga no biti, no husu labarik dehan ho lian maka'as. Hena ho riska iha pájina ne'e kria de'it ba pratika. Padraun tais loos pertense ba família no munisípiu, no ema boot ne'ebé soru tais karik bele konta ninia signifikadu."
 }
