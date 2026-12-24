@@ -1,7 +1,7 @@
 // Units a pupil may type with a number, in English or Tetum.
 // A bare number is always fine. A typed unit must be the one the answer box asks for: the unit is read from the text
 // printed next to the box, or from `unit` on the blank. In Tetum the unit word comes first: "minutu {0}", "sentavu {0}".
-import { t, isTet } from './i18n.js?v=20261224';
+import { t, isTet } from './i18n.js?v=20261224b';
 
 export const UNITS = {
   $: ['$', 'us$', 'usd', 'dollar', 'dollars', 'dolar', 'dólar'], centavos: ['¢', 'cent', 'cents', 'centavo', 'centavos', 'sentavu'],
@@ -50,7 +50,7 @@ export function splitUnit(raw) {
   return { num: m[1], unit: known || '', word: known ? '' : word };
 }
 
-const plain = s => s.replace(/<sup>([23])<\/sup>/g, (_, p) => (p === '2' ? '²' : '³')).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&[a-z]+;/g, ' ');
+const plain = s => s.replace(/\s+/g, ' ').replace(/ ?<br *\/?> ?/g, '\n').replace(/<sup>([23])<\/sup>/g, (_, p) => (p === '2' ? '²' : '³')).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&[a-z]+;/g, ' ');
 const SYMBOL = /^(?:[ckmd]?m[²³]?|k?g|m?l|h|s|min|k?m\/(?:h|s|min)|cm\/s|km\/oras|%|°c?|¢)$/;
 // What is printed around each answer box: { before, after, unit } by blank number.
 export function boxContext(q, tet = isTet) {
@@ -59,16 +59,17 @@ export function boxContext(q, tet = isTet) {
   toks.forEach((tok, k) => {
     const prevEnd = k ? toks[k - 1].index + toks[k - 1][0].length : 0, rest = tpl.slice(tok.index + tok[0].length, toks[k + 1]?.index ?? tpl.length);
     const before = plain(tpl.slice(prevEnd, tok.index));
-    let after = plain(rest);
-    // not a unit: a letter in italics ("{0}<i>m</i>"), the name of the next box ("g = {6}"), a plural s ("five {0}s")
-    const w = !/^s\b/.test(rest) && tidy(plain(rest.replace(/<i>.*?<\/i>/g, ' = '))).match(/^\s*([\p{L}°¢²³/%]+)(?!\p{L}|\s*[=:])/u);
+    // Only what stands right beside the box counts: not the next line, and not the text after a wide gap.
+    let after = plain(rest).split(/\n|\s{3,}/)[0];
+    // not a unit: a letter in italics ("{0}<i>m</i>"), the name of the next box ("mane: {1}"), a plural s ("five {0}s")
+    const w = !/^s(?![\w/])/.test(rest) && tidy(plain(rest.replace(/<i>.*?<\/i>/g, ' = ')).split(/\n|\s{3,}/)[0]).match(/^\s*([\p{L}°¢²³/%]+)(?![\p{L}²³/%]|\s*:)/u);
     let lead = (tidy(before).match(/([\p{L}'-]+)\s*$/u) || [])[1];
     if (!tet && !/^(?:day|week|month|year)$/.test(lead)) lead = ''; // "Day {0}"
     let unit = /\$\s*$/.test(before) ? '$' : '';
     if (!unit && lead && !SYMBOL.test(lead)) unit = unitOf(lead) || '';
     // In Tetum a word after the box belongs to the next box ("oras {0} minutu {1}"),
     // but a symbol belongs to this one ("{0} cm"), and so does a word after a label ("tama: {0} sentavu").
-    const nexts = tet && !!toks[k + 1] && !(w && (SYMBOL.test(w[1]) || /:\s*$/.test(before)));
+    const nexts = tet && !!toks[k + 1] && !(w && (SYMBOL.test(w[1]) || /:\s*$/.test(before) || /^[^{]*\S[^{]*<br/.test(rest)));
     if (!unit && w && !nexts) unit = unitOf(w[1]) || '';
     if (nexts) after = '';
     for (const i of tok[1].split(',')) out[+i] = { before, after, unit: q.blanks?.[i]?.unit ?? unit };

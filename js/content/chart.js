@@ -1,6 +1,7 @@
 // Drawing helpers for the Everyday Maths units: Grade 4 (14 to 16), Grade 5 (14) and Grade 6 (10).
 // Charts and tables return strings that sit inside a prompt or a story step, so their words are translated with it.
 import { svg, ink as INK } from '../art.js';
+import { dataTable, reading } from './datatable.js';
 const F = 'font-family="Lexend, sans-serif" font-weight="800"';
 const COL = ['#3fa7d6', '#f0523d', '#5ab14a', '#f2a516', '#b54ac4'];
 
@@ -21,7 +22,9 @@ export function bars(rows, { max, step, from = 0, title = '', label = '', scale 
     g += `<text x="${x + w / 2}" y="${T + H + 19}" text-anchor="middle" ${F} font-size="13" fill="${INK}">${n}</text>`;
   });
   g += `<path d="M${L} ${T - 6}V${T + H}H${W - 4}" fill="none" stroke="${INK}" stroke-width="2.5"/>`;
-  return svg(`0 0 ${W} ${T + H + 28}`, g, label, `style="display:block;width:100%;max-width:${W * 1.15}px;margin:10px 0"`);
+  // no table when the question is about a missing or wrong scale
+  const table = scale && !ticks ? dataTable(['', title], rows.map(([n, v]) => [n, v === null ? '?' : reading(v, step, from)]), from ? `The scale starts at ${from}.` : '') : '';
+  return svg(`0 0 ${W} ${T + H + 28}`, g, label, `style="display:block;width:100%;max-width:${W * 1.15}px;margin:10px 0"`) + table;
 }
 
 // Pictograph: rows of [name, symbols as one string]; key = the sentence under it.
@@ -55,5 +58,7 @@ export function pie(slices, { title = '', label = '' } = {}) {
     if (sub) g += `<text x="${lx}" y="${ly + 13}" text-anchor="${side}" ${F} font-size="13" fill="${INK}">${sub}</text>`;
     a += deg;
   });
-  return svg('0 0 340 232', g, label, 'style="display:block;width:100%;max-width:390px;margin:10px 0"');
+  const share = { 180: 'half of the circle', 90: 'a quarter of the circle' };
+  return svg('0 0 340 232', g, label, 'style="display:block;width:100%;max-width:390px;margin:10px 0"')
+    + dataTable(['', title], slices.map(([name, deg, sub]) => [name, sub || share[deg]]));
 }

@@ -175,3 +175,9 @@ A `kind: 'text'` answer is a word the child types. If it is an English word, let
 - A bare number, or the unit the box asks for, is accepted. Any other unit gets a nudge and does not use up a try. Money too: `50 centavos` is not accepted in a `$` box.
 - The unit is read from the template: after the box in English (`{0} minutes`), before it in Tetum (`minutu {0}`), and after it for symbols (`{0} cm`). If it is not printed next to the box, set `unit: 'years'` on the blank. `node tests.mjs` fails when English and Tetum disagree.
 - After changing `app.js`, `engine.js`, `store.js`, `marking.js`, `units.js`, `i18n.js` or `style.css`, change the `?v=` date in **every** import of them and in `index.html`.
+
+## Lesson pages: section links and graph tables (December 2026)
+- `js/lesson.js` draws the strip that stays in view (example, Remember, current question). They are buttons, because the router uses the part after `#`.
+- `bars` and `pie` (`js/content/chart.js`) and `graph` (`js/content/p5/unit5.js`) add "Read this graph as a table" (`js/content/datatable.js`). It holds only what the graph shows: a bar between two lines of the scale is described that way, and a chart with a missing or wrong scale gets no table.
+- A chart inside a prompt is part of the translated string, so its table has to be in the Tetum string in `i18n/tet/` too.
+- Check 320, 360 and 390 px. Nothing should be wider than the screen.

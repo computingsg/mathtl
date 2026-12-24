@@ -275,6 +275,8 @@ export const TET = {
   "I cannot read that answer. Look at the example under the box.": "Ha'u la bele lee resposta ne'e. Haree ezemplu iha kaixa nia okos.",
   "I cannot read {box}. Look at the example under the boxes.": "Ha'u la bele lee {box}. Haree ezemplu iha kaixa sira-nia okos.",
   "{box} is right.": "{box} loos ona.",
+  // the links that stay in view on a page (js/lesson.js)
+  "On this page": "Iha pájina ne'e", "Example": "Ezemplu",
   "litres": "litru",
   "degrees": "grau",
   "seconds": "segundu",

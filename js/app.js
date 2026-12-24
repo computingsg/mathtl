@@ -7,9 +7,10 @@ import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
 import { TOPICS } from './content/index.js';
 import { fmt } from './format.js';
 // The ?v= makes returning visitors load a matching set of files. Change it whenever one of these files changes.
-import { renderQuestion } from './engine.js?v=20261224';
-import { topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261224';
-import { t as tr, isTet, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261224';
+import { renderQuestion } from './engine.js?v=20261224b';
+import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261224b';
+import { sectionNav, clearSectionNav } from './lesson.js?v=20261224b';
+import { t as tr, isTet, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261224b';
 import * as A from './art.js';
 if (isTet) (await import('./labels.js')).startLabels(); // Tetum words inside the drawings
 
@@ -72,6 +73,7 @@ const starStr = n => `${'★'.repeat(n)}<span class="off">${'★'.repeat(3 - n)}
 let routeNo = 0;
 async function route() {
   const no = ++routeNo;
+  clearSectionNav();
   const hash = location.hash || '#/';
   const [, page, arg] = hash.split('/');
   if (page === 't' && arg) {
@@ -273,6 +275,12 @@ function renderTopic(id) {
   };
   t.practice.forEach((q, k) => ql.append(renderQuestion(q, k + 1, t.id, update)));
   update();
+  // the links that stay in view: the last one goes to the question the child is on
+  const stillOpen = el => !['first', 'later', 'proof'].includes(getQ(t.id, el.id.slice(2))?.status);
+  sectionNav(main, [
+    { label: tr('Example'), el: main.querySelector('#explore') },
+    { label: tr('Remember'), el: main.querySelector('#keys') },
+  ], stillOpen);
 }
 
 // AI illustration: { src, alt, w, h }

@@ -1,6 +1,7 @@
 // P5 Unit 5 · Maths Modelling — original content, set in Timor-Leste.
 // Journey graphs are drawn from the same point lists that tools/verify/p5/unit5.py checks.
 import { T, INK, svg } from './draw.js';
+import { dataTable, reading } from '../datatable.js';
 
 // Line graph: series = [{ pts: [[t, d], ...], color, label }], axes in units
 export function graph(series, { xmax, ymax, xstep, ystep, xlab = 'Time (min)', ylab = 'Distance (m)', w = 360, h = 240, marks = [], label = 'Journey graph' } = {}) {
@@ -16,7 +17,9 @@ export function graph(series, { xmax, ymax, xstep, ystep, xlab = 'Time (min)', y
     if (s.label) { const [t, d] = s.pts[s.lp ?? 1]; g += T(X(t) + (s.dx ?? 8), Y(d) + (s.dy ?? -8), s.label, { size: 12, fill: s.color, anchor: 'start' }); }
   });
   marks.forEach(([t, d, txt]) => { g += `<circle cx="${X(t)}" cy="${Y(d)}" r="5" fill="#fff" stroke="${INK}" stroke-width="2"/>` + (txt ? T(X(t) + 8, Y(d) - 8, txt, { size: 11, anchor: 'start' }) : ''); });
-  return svg(`0 0 ${W} ${H}`, g, label, `style="max-width:${W + 20}px"`);
+  const named = series.length > 1; // one row for each corner of a line
+  const rows = series.flatMap(s => s.pts.map(([t, d], i) => [...(named ? [s.label] : []), i + 1, reading(t, xstep), reading(d, ystep)]));
+  return svg(`0 0 ${W} ${H}`, g, label, `style="max-width:${W + 20}px"`) + dataTable([...(named ? ['Line'] : []), 'Point', xlab, ylab], rows);
 }
 // Circular track picture with two runners
 function track(a, b, la, lb) {
