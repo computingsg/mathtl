@@ -65,6 +65,8 @@ export function sameNum(a, b) {
   if (!isFinite(a) || !isFinite(b)) return false;
   return Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));
 }
+// No longer used (js/units.js checks units). Kept until early 2027, because a browser may still hold the engine.js of
+// before 24 Dec 2026, which imports it.
 // Money typed in the other unit: "50 centavos" in a $ box is 0.50, and "$0.50" in a centavos box is 50.
 export function moneyInUnit(raw, template, i) {
   const s = String(raw ?? '').trim();

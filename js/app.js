@@ -6,9 +6,10 @@ import { PARTS as P1_PARTS, UNITS as P1_UNITS } from './content/p1/catalog.js';
 import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
 import { TOPICS } from './content/index.js';
 import { fmt } from './format.js';
-import { renderQuestion } from './engine.js';
-import { topicScore, resetTopic, resetAll } from './store.js';
-import { t as tr, isTet, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js';
+// The ?v= makes returning visitors load a matching set of files. Change it whenever one of these files changes.
+import { renderQuestion } from './engine.js?v=20261224';
+import { topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261224';
+import { t as tr, isTet, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261224';
 import * as A from './art.js';
 if (isTet) (await import('./labels.js')).startLabels(); // Tetum words inside the drawings
 
@@ -265,8 +266,8 @@ function renderTopic(id) {
   const update = () => {
     const sc = topicScore(t);
     main.querySelector('#score').innerHTML = `<div class="bigstars" aria-label="${tr('{0} of 3 stars', sc.stars)}">${starStr(sc.stars)}</div>
-      <div style="flex:1;min-width:200px"><b>${tr('{0} of {1} questions done', sc.done, sc.total)}</b><div class="meter" style="margin-top:6px"><i style="width:${sc.total ? Math.round(100 * sc.done / sc.total) : 0}%"></i></div>
-      <small style="color:var(--ink-soft)">${tr('Get it right on your first try to earn the most stars. ★★★ = 90% or more.')}</small></div>
+      <div style="flex:1;min-width:200px"><b>${tr('{0} of {1} questions solved', sc.done, sc.total)}</b><div>${scoreLine(sc)}</div><div class="meter" style="margin-top:6px"><i style="width:${sc.total ? Math.round(100 * sc.done / sc.total) : 0}%"></i></div>
+      <small style="color:var(--ink-soft)">${tr('Solve questions to earn stars. Your own first tries count most, and opening a solution earns none. ★★★ = 90% or more.')}</small></div>
       <button class="btn alt small" id="resetT">${tr('Start again')}</button>`;
     main.querySelector('#resetT').onclick = () => { if (confirm(tr('Clear your answers for this topic?'))) { resetTopic(t.id); renderTopic(id); } };
   };
@@ -284,15 +285,15 @@ function renderProgress() {
     if (!ts.length) return '';
     return `<tr class="lvl-row"><th colspan="3" style="text-align:left">${L.label}</th></tr>` + ts.map(t => {
       const sc = topicScore(TOPICS[t.id]);
-      return `<tr><td style="text-align:left"><a href="#/t/${t.id}">${t.feature ? t.title : tr('Topic {0}: {1}', t.n, t.title)}</a></td><td>${sc.done}/${sc.total}</td><td style="color:var(--star);font-size:22px">${starStr(sc.stars)}</td></tr>`;
+      return `<tr><td style="text-align:left"><a href="#/t/${t.id}">${t.feature ? t.title : tr('Topic {0}: {1}', t.n, t.title)}</a></td><td>${sc.done}/${sc.total}${sc.done ? `<br><small>${tr('{0} on your own', sc.independent)}</small>` : ''}</td><td style="color:var(--star);font-size:22px;white-space:nowrap" aria-label="${tr('{0} of 3 stars', sc.stars)}">${starStr(sc.stars)}</td></tr>`;
     }).join('');
   }).join('');
   const total = allTopics.filter(t => TOPICS[t.id]).reduce((a, t) => a + topicScore(TOPICS[t.id]).stars, 0);
   const big = `<b style="font-size:26px;color:var(--teal)">${total}</b>`;
   main.innerHTML = `<div class="card" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
     <div style="width:120px">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), tr('Lenu the sea turtle'))}</div>
-    <div><h1 style="margin:0">${tr('My Stars')}</h1><p style="margin:0">${tr(total === 1 ? 'You have collected {0} star so far. Keep going!' : 'You have collected {0} stars so far. Keep going!', big)}</p></div></div>
-    <div class="card" style="margin-top:18px;overflow-x:auto"><table class="tbl" style="width:100%"><thead><tr><th style="text-align:left">${tr('Topic')}</th><th>${tr('Done')}</th><th>${tr('Stars')}</th></tr></thead><tbody>${rows}</tbody></table>
+    <div><h1 style="margin:0">${tr('My Stars')}</h1><p style="margin:0">${tr(total === 1 ? 'You have collected {0} star so far. Keep going!' : 'You have collected {0} stars so far. Keep going!', big)}</p><p style="margin:6px 0 0"><small>${tr('This is the work saved in this browser. If several children share this device, their work is mixed together here, so please do not use the stars as a report of what one child can do.')}</small></p></div></div>
+    <div class="card" style="margin-top:18px;overflow-x:auto"><table class="tbl" style="width:100%"><thead><tr><th style="text-align:left">${tr('Topic')}</th><th>${tr('Solved')}</th><th>${tr('Stars')}</th></tr></thead><tbody>${rows}</tbody></table>
     <p><button class="btn alt small" id="resetAll">${tr('Clear all my progress')}</button></p></div>`;
   main.querySelector('#resetAll').onclick = () => { if (confirm(tr('Clear ALL progress on this device?'))) { resetAll(); renderProgress(); } };
 }
@@ -311,15 +312,15 @@ const ABOUT_EN = `
   <ul>
     <li><b>Let's Explore</b>: a worked story, shown one step at a time, so children can think before the next step.</li>
     <li><b>Remember</b>: the key ideas in a few sentences.</li>
-    <li><b>Practise</b>: questions from ★ to ★★★. A wrong first try gives a <i>hint</i>; a second wrong try shows the <i>worked solution</i>, and the child can try again. "Show me how" is there at any time.</li>
-    <li><b>Stars</b>: ★★★ for 90% or more, with first-try answers counting most. Stars are kept only in this browser; nothing is sent anywhere.</li>
+    <li><b>Practise</b>: questions marked Warm-up, Practice or Challenge. A wrong first try gives a <i>hint</i>; a second, different wrong try shows the <i>worked solution</i>, and the child can try again. "Show me how" is there at any time.</li>
+    <li><b>Stars</b>: earned for solved questions (★★★ for 90% or more, with first tries counting most). Opening a solution earns no star, and a question solved after a hint or a solution is counted separately as "with help". Stars are encouragement, not an assessment: to check understanding, ask the child to explain an answer or to solve a similar question with new numbers. Progress is kept only in this browser, so nothing is sent anywhere, and children who share a device share one record.</li>
   </ul>
   <h3>The curriculum</h3>
   <p>The national basic curriculum for the first two cycles (<a href="${LAW}" rel="noopener">Decree-Law 4/2015</a>) asks for logical reasoning, problem-solving and abstract thinking in Grades 1 to 4, and for pupils who can question, form hypotheses and solve harder problems by the end of Grade 6. These pages are written for that aim. We have <b>not</b> been able to check them against the ministry's year-by-year maths programme, so the grade of a page is our judgement: use an easier or harder grade if it fits your pupils better. Many pages are extra challenges. The <a href="${MAP}" rel="noopener">page list by strand</a> shows what each unit practises.</p>
   <h3>Tetum and Portuguese</h3>
   <p>Schools move from Tetum to Portuguese over the years, and maths words in Tetum are not fully settled. We use Portuguese-based words in Tetum spelling (<i>frasaun, perímetru, triángulu</i>), so that they also help in Portuguese lessons. The Tetum was translated by AI and <b>still needs checking by Timorese teachers</b>. The words we chose are in <a href="${WORDS}" rel="noopener">this list</a>; please tell us what you would change.</p>
   <h3>Typing answers</h3>
-  <p>Answer boxes take whole numbers, decimals (<code>2.5</code> or <code>2,5</code>), fractions (<code>7/4</code>), mixed numbers (<code>1 3/4</code>) and negative numbers (<code>-5</code>). A comma before three digits marks thousands (<code>1,200</code>). Fractions must be in their simplest form. Units such as <code>cm</code>, <code>$</code>, <code>centavos</code> or <code>loron</code> may be typed or left out.</p>
+  <p>Answer boxes take whole numbers, decimals (<code>2.5</code> or <code>2,5</code>), fractions (<code>7/4</code>), mixed numbers (<code>1 3/4</code>) and negative numbers (<code>-5</code>). A comma before three digits can mark thousands or a decimal (<code>1,125</code>): the box accepts the reading that fits the answer. Fractions must be in their simplest form. The unit can be left out. If a child types one, in English or Tetum, it must be the unit the question asks for: <code>80 kg</code> is not accepted for a length in centimetres, and <code>50 centavos</code> is not accepted in a box marked <code>$</code>.</p>
   <h3>Credits and licence</h3>
   <p>Adapted from <a href="${ORIGINAL}" rel="noopener">SG Maths Thinkers</a> by ComputingSG, by way of its Malaysian edition, and rewritten for Timor-Leste. The order of topics follows the contents list of a maths-thinking workbook; no text or pictures from it are used. The collage pictures are <b>AI-generated</b>. The maths drawings are coded by hand to match each question. The woven patterns are invented for this site and are not copies of any community's tais. Content is shared under <a href="${LICENCE}" rel="noopener">CC BY-NC-SA 4.0</a>; the code is MIT.</p>
   <p class="note">Found a mistake, or a better Tetum word? Tell us on the <a href="${ISSUES}" rel="noopener">GitHub project page</a>.</p>`;
@@ -330,15 +331,15 @@ const ABOUT_TET = `
   <ul>
     <li><b>Mai Esplora</b>: istória ida ho solusaun, hatudu pasu ida-ida, atu labarik hanoin molok haree pasu tuirmai.</li>
     <li><b>Hanoin Hetan</b>: ideia importante sira iha fraze badak balu.</li>
-    <li><b>Pratika</b>: pergunta hosi ★ to'o ★★★. Se koko dahuluk sala, mosu <i>pista</i>; se koko daruak sala, mosu <i>solusaun pasu ba pasu</i>, no labarik bele koko fali. Bele mós hanehan "Hatudu mai ha'u oinsá" bainhira de'it.</li>
-    <li><b>Fitun</b>: ★★★ ba 90% ka liu. Resposta ne'ebé loos iha koko dahuluk mak vale liu. Fitun sira rai de'it iha browser ne'e; la haruka buat ida ba fatin seluk.</li>
+    <li><b>Pratika</b>: pergunta ho marka Hamanas, Pratika ka Dezafiu. Se koko dahuluk sala, mosu <i>pista</i>; se koko daruak ho resposta seluk mós sala, mosu <i>solusaun pasu ba pasu</i>, no labarik bele koko fali. Bele mós hanehan "Hatudu mai ha'u oinsá" bainhira de'it.</li>
+    <li><b>Fitun</b>: labarik hetan fitun bainhira rezolve pergunta (★★★ ba 90% ka liu; resposta ne'ebé loos iha koko dahuluk mak vale liu). Loke solusaun la fó fitun, no pergunta ne'ebé rezolve depois de haree pista ka solusaun sura ketak hanesan "ho ajuda". Fitun mak atu fó korajen, la'ós avaliasaun: atu hatene se labarik komprende, husu nia atu esplika resposta ida ka rezolve pergunta hanesan ho númeru foun. Progresu rai de'it iha browser ne'e; la haruka buat ida ba fatin seluk. Labarik sira ne'ebé uza aparellu ida de'it iha rejistu ida de'it.</li>
   </ul>
   <h3>Kurríkulu</h3>
   <p>Kurríkulu nasionál ba siklu dahuluk no daruak (<a href="${LAW}" rel="noopener">Dekretu-Lei 4/2015</a>) husu atu alunu sira iha Klase 1 to'o 4 dezenvolve hanoin lójiku, rezolve problema no hanoin abstratu, no atu iha Klase 6 nia rohan sira bele husu pergunta, halo ipóteze no rezolve problema susar liu. Pájina sira-ne'e hakerek ba objetivu ne'e. Ami <b>seidauk</b> bele kompara ho ministériu nia programa matemátika tinan ba tinan, nune'e klase ba pájina ida-idak mak ami-nia hanoin de'it: uza klase ne'ebé fasil liu ka susar liu se di'ak liu ba ita-nia alunu. Pájina barak mak dezafiu tan. <a href="${MAP}" rel="noopener">Lista pájina sira</a> hatudu unidade ida-idak pratika saida.</p>
   <h3>Tetun no Portugés</h3>
   <p>Eskola la'o hosi Tetun ba Portugés neineik-neineik, no liafuan matemátika iha Tetun seidauk metin hotu. Ami uza liafuan hosi Portugés ho ortografia Tetun (<i>frasaun, perímetru, triángulu</i>), atu ajuda mós iha aula Portugés. IA mak tradús testu Tetun ne'e, no <b>mestre timoroan sira presiza verifika</b>. Liafuan ne'ebé ami hili iha <a href="${WORDS}" rel="noopener">lista ne'e</a>; favór hato'o mai ami saida mak ita hakarak troka.</p>
   <h3>Hakerek resposta</h3>
-  <p>Kaixa resposta simu númeru inteiru, desimál (<code>2.5</code> ka <code>2,5</code>), frasaun (<code>7/4</code>), númeru mistu (<code>1 3/4</code>) no númeru negativu (<code>-5</code>). Vírgula molok díjitu tolu marka millár (<code>1,200</code>). Frasaun tenke iha forma simples liu. Unidade hanesan <code>cm</code>, <code>$</code>, <code>sentavu</code> ka <code>loron</code> bele hakerek ka la hakerek.</p>
+  <p>Kaixa resposta simu númeru inteiru, desimál (<code>2.5</code> ka <code>2,5</code>), frasaun (<code>7/4</code>), númeru mistu (<code>1 3/4</code>) no númeru negativu (<code>-5</code>). Vírgula molok díjitu tolu bele marka millár ka desimál (<code>1,125</code>): kaixa simu maneira lee ne'ebé hanesan ho resposta. Frasaun tenke iha forma simples liu. Bele la hakerek unidade. Se labarik hakerek unidade, iha Tetun ka Inglés, tenke hanesan ho unidade ne'ebé pergunta husu: <code>80 kg</code> la simu ba naruk iha sentímetru, no <code>sentavu 50</code> la simu iha kaixa ho marka <code>$</code>.</p>
   <h3>Kréditu no lisensa</h3>
   <p>Adapta hosi <a href="${ORIGINAL}" rel="noopener">SG Maths Thinkers</a>, ComputingSG nian, liuhosi edisaun Malázia, no hakerek fali ba Timor-Leste. Orden tópiku sira tuir índise livru hanoin matemátika ida; la uza testu ka dezeñu hosi livru ne'e. Dezeñu kolajen sira <b>halo ho IA</b>. Dezeñu matemátika halo ho kódigu atu hanesan loos ho pergunta ida-idak. Padraun soru sira kria foun ba site ne'e; la'ós kópia hosi komunidade ida nia tais. Konteúdu fahe ho lisensa <a href="${LICENCE}" rel="noopener">CC BY-NC-SA 4.0</a>; kódigu MIT.</p>
   <p class="note">Hetan sala ida, ka iha liafuan Tetun di'ak liu? Hato'o mai ami iha <a href="${ISSUES}" rel="noopener">pájina GitHub</a>.</p>`;

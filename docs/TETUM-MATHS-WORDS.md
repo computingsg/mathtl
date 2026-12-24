@@ -110,3 +110,6 @@ Numbers come after the word (`sentavu 25`, `loron 5`, `alunu na'in 8`).
 | example; reason; proof | ezemplu; razaun; prova |
 | Grade 4; pupil; teacher | Klase 4; alunu; mestre / mestra |
 | puzzle; story; game | kebra-kabesa; istória; jogu |
+| Warm-up / Practice / Challenge (question levels) | Hamanas / Pratika / Dezafiu |
+| on your own; with help; solution opened | rezolve mesak; ho ajuda; loke solusaun |
+| unit (cm, kg, $); simplest form | unidade; forma simples liu |

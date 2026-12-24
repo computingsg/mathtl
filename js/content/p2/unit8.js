@@ -172,7 +172,7 @@ const t21 = {
     { id: 'h', level: 3, type: 'blanks', prompt: 'At the fish stall in Baucau, one big fish and one bundle of small fish cost <b>$8</b> together. The big fish costs <b>3 times</b> as much as the bundle. Tia Olinda buys <b>2</b> of the big fish. How much does she pay?',
       template: '${0}', blanks: [{ answer: 12 }], hint: 'Find the cost of one big fish first.', solution: ['4 units = $8, so 1 unit = $2.', 'One big fish = 3 × $2 = $6. Two big fish: <b>$12</b>.'] },
     { id: 'i', level: 3, type: 'blanks', prompt: 'Tomás\'s father is <b>4 times</b> as old as Tomás. Their ages add up to <b>40</b>. How old will Tomás be in <b>5</b> years?',
-      template: '{0}', blanks: [{ answer: 13 }], hint: '5 units = 40.', solution: ['1 unit = 8, so Tomás is 8 now.', 'In 5 years: 8 + 5 = <b>13</b>.'] },
+      template: '{0}', blanks: [{ answer: 13, unit: 'years' }], hint: '5 units = 40.', solution: ['1 unit = 8, so Tomás is 8 now.', 'In 5 years: 8 + 5 = <b>13</b>.'] },
   ],
   adult: '<b>Curriculum link:</b> number and calculation: "times as many" with multiplication and division, drawn as a bar model. It builds the problem-solving the national curriculum asks for in siklu 1, and prepares for ratio in siklu 2.<br><b>Common mistakes:</b> dividing the total by the "times" number (24 ÷ 3) instead of by the number of units altogether (24 ÷ 4).<br><b>Tip:</b> put 24 beans on the table and share them into 4 equal heaps: 1 heap for Rosa, 3 heaps for Tomás. Then draw the bars.',
 };
@@ -211,7 +211,7 @@ const t22 = {
     { id: 'd', level: 2, type: 'blanks', prompt: 'A children\'s choir practises for Christmas. It has <b>3 times</b> as many girls as boys. There are <b>16</b> more girls than boys. How many children are in the choir?',
       template: '{0}', blanks: [{ answer: 32 }], hint: '2 units = 16. The choir has 4 units.', solution: ['1 unit = 8.', 'Choir = 4 units = <b>32</b> children.'] },
     { id: 'e', level: 2, type: 'blanks', prompt: 'Zélia\'s mother is <b>4 times</b> as old as Zélia. She is <b>24</b> years older than Zélia. How old is Zélia\'s mother?',
-      template: '{0}', blanks: [{ answer: 32 }], hint: '3 units = 24.', solution: ['1 unit = 8 (Zélia\'s age).', 'Her mother = 4 × 8 = <b>32</b>.'] },
+      template: '{0}', blanks: [{ answer: 32, unit: 'years' }], hint: '3 units = 24.', solution: ['1 unit = 8 (Zélia\'s age).', 'Her mother = 4 × 8 = <b>32</b>.'] },
     { id: 'f', level: 2, type: 'blanks', prompt: 'At a market stall, a pair of sandals costs <b>3 times</b> as much as a hat. The sandals cost <b>$4</b> more than the hat. How much do they cost together?',
       template: '${0}', blanks: [{ answer: 8 }], hint: '2 units = $4.', solution: ['1 unit = $2 (the hat). The sandals are $6.', 'Together: $2 + $6 = <b>$8</b>.'] },
     { id: 'g', level: 3, type: 'blanks', prompt: 'Zélia\'s family has two baskets of eggs to sell at the kiosk. Basket A has <b>2 times</b> as many eggs as Basket B. After <b>10</b> eggs are moved from A to B, the baskets have the <b>same</b> number. How many eggs were in Basket A at first?',
@@ -317,7 +317,7 @@ const L5 = {
       template: '{0} cm by {1} cm', blanks: [{ answer: 8, label: 'length' }, { answer: 8, label: 'width' }],
       hint: 'Each fold halves the longer side: 32 × 32 → 32 × 16 → …', solution: ['32 × 32 → 32 × 16 → 16 × 16 → 16 × 8 → 8 × 8.', 'After 4 folds: <b>8 cm by 8 cm</b>.'] },
     { id: 'i', level: 3, type: 'blanks', prompt: 'In a puzzle, a patch of water lilies doubles in size every day. On day <b>10</b> it covers the whole pond. On which day did it cover <b>a quarter</b> of the pond?',
-      template: 'day {0}', blanks: [{ answer: 8 }], hint: 'Go backwards: half on day 9.', solution: ['Day 10: whole. Day 9: half. Day 8: a quarter.', 'So <b>day 8</b>.'] },
+      template: 'day {0}', blanks: [{ answer: 8, unit: 'days' }], hint: 'Go backwards: half on day 9.', solution: ['Day 10: whole. Day 9: half. Day 8: a quarter.', 'So <b>day 8</b>.'] },
   ],
   adult: '<b>Curriculum link:</b> number: doubling and halving, which children in siklu 1 can do by adding a number to itself. The very fast growth (powers of 2) is an extra challenge that comes back in secondary school.<br><b>Where the idea comes from:</b> people used to say "you can\'t fold paper more than 7 times". In 2002 a high-school student in the United States folded a strip of paper about 1.2 km long 12 times and worked out a formula for it.<br><b>Common mistakes:</b> adding 2 layers each time (2, 4, 6, 8) instead of doubling (2, 4, 8, 16).<br><b>Tip:</b> try it! Use a big, thin sheet such as old newspaper, and count the layers at the edge.',
 };

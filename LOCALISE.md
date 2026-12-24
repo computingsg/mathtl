@@ -169,3 +169,9 @@ A `kind: 'text'` answer is a word the child types. If it is an English word, let
 - Look at your drawings: `node tools/sheet.mjs js/content/p1/unit1.js /tmp/p1-unit1.png` draws every `art` of a unit on one sheet; open the picture and fix overlaps, clipped text and wrong counts.
 - Read your Tetum once more from the top as a child would. Fix anything stiff, ambiguous or wrong.
 - Don't touch other units, the catalogs, `js/*.js`, `css`, or git.
+
+## Marking and saved progress (December 2026)
+- `js/marking.js` decides what is wrong with an answer and holds every feedback sentence (`SAY`, in English; the Tetum is in `js/i18n.js`). `js/units.js` holds the units. `js/store.js` holds what counts as solved alone, solved with help, or solution opened. Ported from mathsg, commit 137bb56.
+- A bare number, or the unit the box asks for, is accepted. Any other unit gets a nudge and does not use up a try. Money too: `50 centavos` is not accepted in a `$` box.
+- The unit is read from the template: after the box in English (`{0} minutes`), before it in Tetum (`minutu {0}`), and after it for symbols (`{0} cm`). If it is not printed next to the box, set `unit: 'years'` on the blank. `node tests.mjs` fails when English and Tetum disagree.
+- After changing `app.js`, `engine.js`, `store.js`, `marking.js`, `units.js`, `i18n.js` or `style.css`, change the `?v=` date in **every** import of them and in `index.html`.

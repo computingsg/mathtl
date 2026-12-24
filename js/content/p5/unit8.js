@@ -215,7 +215,7 @@ const s3 = {
       hint: 'Edio has 4 more. If Lurdes gives 2, the gap becomes 8.',
       solution: ['Edio has 2 + 2 = 4 more than Lurdes.', 'If Lurdes gives 2, the gap becomes 8, and Edio has 3 parts to her 1 part: 2 parts = 8, 1 part = 4.', 'Lurdes has 4 + 2 = <b>6</b>; Edio has 6 + 4 = <b>10</b>.'] },
     { id: 'd', level: 2, type: 'blanks', prompt: 'Tiu Abílio is <b>24</b> years older than his son. He is also <b>4 times</b> as old as his son. How old are they?',
-      template: 'Son: {0} &nbsp; Tiu Abílio: {1}', blanks: [{ answer: 8, label: 'son' }, { answer: 32, label: 'father' }],
+      template: 'Son: {0} &nbsp; Tiu Abílio: {1}', blanks: [{ answer: 8, unit: 'years', label: 'son' }, { answer: 32, unit: 'years', label: 'father' }],
       hint: 'Father = 4 parts, son = 1 part. The 3 extra parts are 24 years.',
       solution: ['3 parts = 24, so 1 part = 8.', 'Son <b>8</b>, father <b>32</b>.'] },
     { id: 'e', level: 2, type: 'blanks', prompt: 'Tia Delfina packs mangoes for the market. Basket A has <b>3 times</b> as many as Basket B. After she moves <b>20</b> mangoes from A to B, the baskets have the same number. How many were in each basket at first?',

@@ -281,7 +281,7 @@ const t04 = {
       hint: 'Try dividing by the small primes 2, 3, 5, 7 in turn.',
       solution: ['26 ÷ 2 = 13, so 26 = <b>2 × 13</b>.', '65 ends in 5: 65 ÷ 5 = 13, so 65 = <b>5 × 13</b>.', '91 ÷ 7 = 13, so 91 = <b>7 × 13</b>.'] },
     { id: 'd', level: 2, type: 'blanks', prompt: 'Nino has a little cousin. The ages of the cousin and her mother are both <b>prime numbers</b>, and they add up to <b>45</b>. How old are they?',
-      template: 'The cousin is {0} and her mother is {1}.', blanks: [{ answer: 2, size: 'sm', label: 'age of the cousin' }, { answer: 43, size: 'sm', label: 'age of the mother' }],
+      template: 'The cousin is {0} and her mother is {1}.', blanks: [{ answer: 2, size: 'sm', unit: 'years', label: 'age of the cousin' }, { answer: 43, size: 'sm', unit: 'years', label: 'age of the mother' }],
       hint: '45 is odd. Odd + odd = even, so the two primes cannot both be odd.',
       solution: ['Two odd numbers always add up to an even number, but 45 is odd.', 'So one of the ages must be the only even prime, <b>2</b>. That is the cousin.', 'Her mother is 45 − 2 = <b>43</b>, which is prime ✓.'] },
     { id: 'e', level: 2, type: 'blanks', prompt: 'A youth group in Viqueque packs <b>125 candles</b> into boxes before All Souls\' Day. The number of boxes is a <b>prime</b> number, and each box holds the same <b>composite</b> number of candles. How many boxes are there, and how many candles are in each?',

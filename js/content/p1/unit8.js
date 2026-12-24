@@ -150,7 +150,7 @@ const t24 = {
     { id: 'd', level: 2, type: 'blanks', prompt: '<b>20</b> children sing in the choir. There are <b>6 more</b> girls than boys. How many girls are there? How many boys?',
       template: 'girls {0}, boys {1}', blanks: [{ answer: 13 }, { answer: 7 }], hint: 'Take away the 6 extra girls: 20 − 6 = 14.', solution: ['20 − 6 = 14. Half of 14 is 7. There are <b>7</b> boys.', 'Girls: 7 + 6 = <b>13</b>.'] },
     { id: 'e', level: 2, type: 'blanks', prompt: 'Tomás is <b>2 years older</b> than his sister. Add their ages, and you get <b>12</b>. How old is each of them?',
-      template: 'Tomás {0}, sister {1}', blanks: [{ answer: 7 }, { answer: 5 }], hint: 'Take away the 2 extra years: 12 − 2 = 10.', solution: ['12 − 2 = 10. Half of 10 is 5. His sister is <b>5</b>.', 'Tomás is 5 + 2 = <b>7</b>.'] },
+      template: 'Tomás {0}, sister {1}', blanks: [{ answer: 7, unit: 'years' }, { answer: 5, unit: 'years' }], hint: 'Take away the 2 extra years: 12 − 2 = 10.', solution: ['12 − 2 = 10. Half of 10 is 5. His sister is <b>5</b>.', 'Tomás is 5 + 2 = <b>7</b>.'] },
     { id: 'f', level: 2, type: 'blanks', prompt: 'Two numbers make <b>17</b> altogether. Their difference is <b>5</b>. What are they?',
       template: 'bigger {0}, smaller {1}', blanks: [{ answer: 11 }, { answer: 6 }], hint: 'Take away the difference: 17 − 5 = 12.', solution: ['17 − 5 = 12. Half of 12 is 6.', 'The smaller is <b>6</b>. The bigger is 6 + 5 = <b>11</b>. Check: 11 + 6 = 17 ✓.'] },
     { id: 'g', level: 3, type: 'blanks', prompt: 'Two villages plant <b>30</b> trees altogether. The big village plants <b>10 more</b> than the small village. How many trees does each village plant?',
