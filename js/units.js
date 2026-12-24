@@ -1,7 +1,7 @@
 // Units a pupil may type with a number, in English or Tetum.
 // A bare number is always fine. A typed unit must be the one the answer box asks for: the unit is read from the text
 // printed next to the box, or from `unit` on the blank. In Tetum the unit word comes first: "minutu {0}", "sentavu {0}".
-import { t, isTet } from './i18n.js?v=20261224b';
+import { t, isTet } from './i18n.js?v=20261224c';
 
 export const UNITS = {
   $: ['$', 'us$', 'usd', 'dollar', 'dollars', 'dolar', 'dólar'], centavos: ['¢', 'cent', 'cents', 'centavo', 'centavos', 'sentavu'],

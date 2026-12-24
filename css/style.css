@@ -439,6 +439,7 @@ input.blank.wide{width:12em}
 .lesson-nav button[aria-current]{background:var(--lv-l);border-color:var(--ink)}
 .lesson-nav .now{position:sticky;right:0;margin-left:auto;background:var(--lv);color:#fff;box-shadow:12px 0 0 #fff,-6px 0 0 #fff}
 .lesson-nav .now:hover{background:var(--ink)}
+.lesson-nav .now[aria-current]{background:var(--ink);color:#fff;border-color:#ffb81c}
 .in-lesson .q,.in-lesson .section{scroll-margin-top:84px}
 .q:focus,.section-title h2:focus{outline:3px solid var(--grape);outline-offset:4px}
 .data-table{margin:4px 0 8px;font-size:16px;overflow-x:auto}

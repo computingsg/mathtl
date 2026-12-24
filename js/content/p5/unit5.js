@@ -17,8 +17,8 @@ export function graph(series, { xmax, ymax, xstep, ystep, xlab = 'Time (min)', y
     if (s.label) { const [t, d] = s.pts[s.lp ?? 1]; g += T(X(t) + (s.dx ?? 8), Y(d) + (s.dy ?? -8), s.label, { size: 12, fill: s.color, anchor: 'start' }); }
   });
   marks.forEach(([t, d, txt]) => { g += `<circle cx="${X(t)}" cy="${Y(d)}" r="5" fill="#fff" stroke="${INK}" stroke-width="2"/>` + (txt ? T(X(t) + 8, Y(d) - 8, txt, { size: 11, anchor: 'start' }) : ''); });
-  const named = series.length > 1; // one row for each corner of a line
-  const rows = series.flatMap(s => s.pts.map(([t, d], i) => [...(named ? [s.label] : []), i + 1, reading(t, xstep), reading(d, ystep)]));
+  const named = series.length > 1; // one row for each corner of a line, but not a marked crossing: finding it is the question
+  const rows = series.flatMap(s => s.pts.filter(([t, d]) => !marks.some(m => m[0] === t && m[1] === d)).map(([t, d], i) => [...(named ? [s.label] : []), i + 1, reading(t, xstep), reading(d, ystep)]));
   return svg(`0 0 ${W} ${H}`, g, label, `style="max-width:${W + 20}px"`) + dataTable([...(named ? ['Line'] : []), 'Point', xlab, ylab], rows);
 }
 // Circular track picture with two runners
