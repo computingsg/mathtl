@@ -30,7 +30,7 @@ export const UNITS = [
       { id: 't08', n: 8, title: 'Finding Angles Smartly' },
       { id: 'L2', n: 'Life', title: 'Maths in Life: Beautiful Tessellations', feature: true },
     ] },
-  { id: 4, part: 'A', title: 'Logical Thinking', icon: 'logic', color: '#c45a00',
+  { id: 4, part: 'A', title: 'Logical Thinking', icon: 'logic', color: '#b85400',
     topics: [
       { id: 't09', n: 9, title: 'Planning Time Wisely' },
       { id: 't10', n: 10, title: 'Choosing the Best Meeting Point' },
@@ -62,7 +62,7 @@ export const UNITS = [
     ] },
   { id: 9, part: 'B', title: 'Addition Principle', icon: 'add', color: '#357a2c',
     topics: [{ id: 't23', n: 23, title: 'Page Number Problems' }] },
-  { id: 10, part: 'B', title: 'Multiplication Principle', icon: 'mult', color: '#c45a00',
+  { id: 10, part: 'B', title: 'Multiplication Principle', icon: 'mult', color: '#b85400',
     topics: [{ id: 't24', n: 24, title: 'Lining Up with Special Conditions' }] },
   { id: 11, part: 'B', title: 'Overlapping Groups', icon: 'venn', color: '#c62338',
     topics: [{ id: 't25', n: 25, title: 'Two and Three Overlapping Groups' }] },

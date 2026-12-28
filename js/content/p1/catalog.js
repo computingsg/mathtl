@@ -37,7 +37,7 @@ export const UNITS = [
       { id: 'p1t10', n: 10, title: 'Making Tens' },
       { id: 'p1L1', n: 'Life', title: 'Maths in Life: Why Is There No $3 Note?', feature: true },
     ] },
-  { id: 5, part: 'A', title: 'Shape Sense', icon: 'geometry', color: '#c45a00',
+  { id: 5, part: 'A', title: 'Shape Sense', icon: 'geometry', color: '#b85400',
     topics: [
       { id: 'p1t11', n: 11, title: 'Points, Lines, Faces and Solids' },
       { id: 'p1t12', n: 12, title: 'Solid Shapes' },

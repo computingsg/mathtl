@@ -36,7 +36,7 @@ export const UNITS = [
       { id: 'p6t12', n: 12, title: 'Volume of Cylinders and Cones' },
       { id: 'p6L1', n: 'Life', title: 'Maths in Life: Sprinklers in the Vegetable Garden', feature: true },
     ] },
-  { id: 4, part: 'A', title: 'Logical Thinking', icon: 'logic', color: '#c45a00',
+  { id: 4, part: 'A', title: 'Logical Thinking', icon: 'logic', color: '#b85400',
     topics: [
       { id: 'p6t13', n: 13, title: 'Arrangements' },
       { id: 'p6t14', n: 14, title: 'Choosing Groups' },

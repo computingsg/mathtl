@@ -34,7 +34,7 @@ export const UNITS = [
       { id: 'p5t11', n: 11, title: 'Surface Area Shortcuts' },
       { id: 'p5L1', n: 'Life', title: 'Maths in Life: Packing with the Least Material', feature: true },
     ] },
-  { id: 4, part: 'A', title: 'Logical Thinking', icon: 'logic', color: '#c45a00',
+  { id: 4, part: 'A', title: 'Logical Thinking', icon: 'logic', color: '#b85400',
     topics: [
       { id: 'p5t12', n: 12, title: 'Spreading the News Fastest' },
       { id: 'p5t13', n: 13, title: 'Winning Strategies' },
@@ -67,7 +67,7 @@ export const UNITS = [
       { id: 'p5t22', n: 22, title: 'Counting Shortest Routes' },
       { id: 'p5t23', n: 23, title: 'Shortest Routes on Tricky Maps' },
     ] },
-  { id: 10, part: 'B', title: 'Multiplication Principle', icon: 'mult', color: '#c45a00',
+  { id: 10, part: 'B', title: 'Multiplication Principle', icon: 'mult', color: '#b85400',
     topics: [{ id: 'p5t24', n: 24, title: 'Colouring Maps' }] },
   { id: 11, part: 'B', title: 'Overlapping Groups', icon: 'venn', color: '#c62338',
     topics: [

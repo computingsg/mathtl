@@ -2,12 +2,12 @@
 // all questions, stories and art in this site are original and set in Timor-Leste.
 // Topic ids carry a "p2" prefix so they never clash with other levels (progress is stored by id).
 export const PARTS = [
-  { id: 'T', tag: 'Timor-Leste', title: 'Woven in Timor-Leste', blurb: 'Pay on a microlet and read a chart about your class.', color: '#c45a00' },
+  { id: 'T', tag: 'Timor-Leste', title: 'Woven in Timor-Leste', blurb: 'Pay on a microlet and read a chart about your class.', color: '#b85400' },
   { id: 'A', title: 'Maths Abilities', blurb: 'Build your number sense, sense of size, symbol sense, calculation power, shape sense, logical thinking and modelling skills.', color: '#00767a' },
   { id: 'B', title: 'Maths Methods', blurb: 'Learn two powerful methods: draw a diagram and work backwards.', color: '#c62338' },
 ];
 export const UNITS = [
-  { id: 'T', part: 'T', kicker: 'Maths from life here', title: 'On the Road to School', icon: 'star', color: '#c45a00',
+  { id: 'T', part: 'T', kicker: 'Maths from life here', title: 'On the Road to School', icon: 'star', color: '#b85400',
     topics: [
       { id: 'p2T1', n: 'Life', title: 'Change on the Microlet', feature: true },
       { id: 'p2T2', n: 'Life', title: 'How We Come to School', feature: true },
@@ -32,7 +32,7 @@ export const UNITS = [
       { id: 'p2S1', n: 'Story', title: 'Maths Story: The Magic Square Mat', feature: true },
       { id: 'p2L1', n: 'Life', title: 'Maths in Life: Did Tiu Zito Really Earn $15?', feature: true },
     ] },
-  { id: 5, part: 'A', title: 'Shape Sense', icon: 'geometry', color: '#c45a00',
+  { id: 5, part: 'A', title: 'Shape Sense', icon: 'geometry', color: '#b85400',
     topics: [
       { id: 'p2t09', n: 9, title: 'Perimeter and Area on a Grid' },
       { id: 'p2t10', n: 10, title: 'Adding and Taking Away Cubes' },

@@ -5,8 +5,9 @@ const S = `stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linec
 let uid = 0;
 const limb = (d, c, w = 10) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w + 5}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
 const id = p => `${p}${++uid}`;
+// Without a label the drawing is decoration, and screen readers skip it.
 export const svg = (vb, inner, label = '', extra = '') =>
-  `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}" ${extra}>${label ? `<title>${label}</title>` : ''}${inner}</svg>`;
+  `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'} ${extra}>${label ? `<title>${label}</title>` : ''}${inner}</svg>`;
 
 /* ---------------- Lenu the sea turtle (mascot), from the reefs of Atauro ("lenuk" is Tetum for turtle) ---------------- */
 const TU = { skin: '#7cc36a', skinD: '#4c9444', shell: '#c9702b', plate: '#eda54a', rim: '#8a4315', belly: '#fff0c9', cheek: '#ff8f7a' };
