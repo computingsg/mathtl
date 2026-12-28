@@ -277,6 +277,7 @@ export const TET = {
   "I cannot read {box}. Type just the number, like <b>12</b>, <b>0.5</b> or <b>3/4</b>.": "Ha'u la bele lee {box}. Hakerek númeru de'it, hanesan <b>12</b>, <b>0.5</b> ka <b>3/4</b>.",
   "I cannot read that answer. Look at the example under the box.": "Ha'u la bele lee resposta ne'e. Haree ezemplu iha kaixa nia okos.",
   "I cannot read {box}. Look at the example under the boxes.": "Ha'u la bele lee {box}. Haree ezemplu iha kaixa sira-nia okos.",
+  "Slide sideways to see the rest": "Book ba sorin atu haree restu",
   "How to type numbers": "Oinsá hakerek númeru",
   "Type a whole number with digits only. Leave out any comma, point or space you see inside a big number.": "Hakerek númeru inteiru ho díjitu de'it. Keta hakerek vírgula, pontu ka espasu ne'ebé ita haree iha númeru boot nia laran.",
   "Accepted": "Simu",

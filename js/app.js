@@ -13,9 +13,11 @@ import { sectionNav, clearSectionNav } from './lesson.js?v=20261229a';
 import { t as tr, isTet, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261229a';
 import * as A from './art.js';
 import { mountNumberNote } from './numbers.js?v=20261229a';
+import { mountWide } from './wide.js?v=20261229c';
 if (isTet) (await import('./labels.js')).startLabels(); // Tetum words inside the drawings
 
 const main = document.getElementById('main');
+mountWide(main, tr);
 const SITE = 'TL Maths Thinkers';
 
 // Levels: #/ is the all-levels index; each level has its own home (#/p1 … #/p6). Topic links (#/t/id) work from anywhere.
