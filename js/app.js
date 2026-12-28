@@ -7,11 +7,12 @@ import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
 import { TOPICS, loadTopic, isLoaded } from './content/load.js';
 import { fmt } from './format.js';
 // The ?v= makes returning visitors load a matching set of files. Change it whenever one of these files changes.
-import { renderQuestion } from './engine.js?v=20261228c';
-import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261228c';
-import { sectionNav, clearSectionNav } from './lesson.js?v=20261228c';
-import { t as tr, isTet, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261228c';
+import { renderQuestion } from './engine.js?v=20261229a';
+import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261229a';
+import { sectionNav, clearSectionNav } from './lesson.js?v=20261229a';
+import { t as tr, isTet, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261229a';
 import * as A from './art.js';
+import { mountNumberNote } from './numbers.js?v=20261229a';
 if (isTet) (await import('./labels.js')).startLabels(); // Tetum words inside the drawings
 
 const main = document.getElementById('main');
@@ -282,6 +283,7 @@ function renderTopic(id) {
     main.querySelector('#resetT').onclick = () => { if (confirm(tr('Clear your answers for this topic?'))) { resetTopic(t.id); renderTopic(id); } };
   };
   t.practice.forEach((q, k) => ql.append(renderQuestion(q, k + 1, t.id, update)));
+  mountNumberNote(main, tr);
   update();
   // the links that stay in view: the last one goes to the question the child is on
   const stillOpen = el => !['first', 'later', 'proof'].includes(getQ(t.id, el.id.slice(2))?.status);
@@ -337,7 +339,7 @@ const ABOUT_EN = `
   <h3>Tetum and Portuguese</h3>
   <p>Schools move from Tetum to Portuguese over the years, and maths words in Tetum are not fully settled. We use Portuguese-based words in Tetum spelling (<i>frasaun, perímetru, triángulu</i>), so that they also help in Portuguese lessons. The Tetum was translated by AI and <b>still needs checking by Timorese teachers</b>. The words we chose are in <a href="${WORDS}" rel="noopener">this list</a>; please tell us what you would change.</p>
   <h3>Typing answers</h3>
-  <p>Answer boxes take whole numbers, decimals (<code>2.5</code> or <code>2,5</code>), fractions (<code>7/4</code>), mixed numbers (<code>1 3/4</code>) and negative numbers (<code>-5</code>). A comma before three digits can mark thousands or a decimal (<code>1,125</code>): the box accepts the reading that fits the answer. Fractions must be in their simplest form. The unit can be left out. If a child types one, in English or Tetum, it must be the unit the question asks for: <code>80 kg</code> is not accepted for a length in centimetres, and <code>50 centavos</code> is not accepted in a box marked <code>$</code>.</p>
+  <p>Answer boxes take whole numbers, decimals (<code>2.5</code> or <code>2,5</code>), fractions (<code>7/4</code>), mixed numbers (<code>1 3/4</code>) and negative numbers (<code>-5</code>). Whole numbers are typed with digits only: <code>20000</code>, not <code>20,000</code>, <code>20.000</code> or <code>20 000</code>. Fractions must be in their simplest form. The unit can be left out. If a child types one, in English or Tetum, it must be the unit the question asks for: <code>80 kg</code> is not accepted for a length in centimetres, and <code>50 centavos</code> is not accepted in a box marked <code>$</code>.</p>
   <h3>Credits and licence</h3>
   <p>Adapted from <a href="${ORIGINAL}" rel="noopener">SG Maths Thinkers</a> by ComputingSG, by way of its Malaysian edition, and rewritten for Timor-Leste. The order of topics follows the contents list of a maths-thinking workbook; no text or pictures from it are used. The collage pictures are <b>AI-generated</b>. The maths drawings are coded by hand to match each question. The woven patterns are invented for this site and are not copies of any community's tais. Content is shared under <a href="${LICENCE}" rel="noopener">CC BY-NC-SA 4.0</a>; the code is MIT.</p>
   <p class="note">Found a mistake, or a better Tetum word? Tell us on the <a href="${ISSUES}" rel="noopener">GitHub project page</a>.</p>`;
@@ -356,7 +358,7 @@ const ABOUT_TET = `
   <h3>Tetun no Portugés</h3>
   <p>Eskola la'o hosi Tetun ba Portugés neineik-neineik, no liafuan matemátika iha Tetun seidauk metin hotu. Ami uza liafuan hosi Portugés ho ortografia Tetun (<i>frasaun, perímetru, triángulu</i>), atu ajuda mós iha aula Portugés. IA mak tradús testu Tetun ne'e, no <b>mestre timoroan sira presiza verifika</b>. Liafuan ne'ebé ami hili iha <a href="${WORDS}" rel="noopener">lista ne'e</a>; favór hato'o mai ami saida mak ita hakarak troka.</p>
   <h3>Hakerek resposta</h3>
-  <p>Kaixa resposta simu númeru inteiru, desimál (<code>2.5</code> ka <code>2,5</code>), frasaun (<code>7/4</code>), númeru mistu (<code>1 3/4</code>) no númeru negativu (<code>-5</code>). Vírgula molok díjitu tolu bele marka millár ka desimál (<code>1,125</code>): kaixa simu maneira lee ne'ebé hanesan ho resposta. Frasaun tenke iha forma simples liu. Bele la hakerek unidade. Se labarik hakerek unidade, iha Tetun ka Inglés, tenke hanesan ho unidade ne'ebé pergunta husu: <code>80 kg</code> la simu ba naruk iha sentímetru, no <code>sentavu 50</code> la simu iha kaixa ho marka <code>$</code>.</p>
+  <p>Kaixa resposta simu númeru inteiru, desimál (<code>2.5</code> ka <code>2,5</code>), frasaun (<code>7/4</code>), númeru mistu (<code>1 3/4</code>) no númeru negativu (<code>-5</code>). Númeru inteiru hakerek ho díjitu de'it: <code>20000</code>, la'ós <code>20,000</code>, <code>20.000</code> ka <code>20 000</code>. Frasaun tenke iha forma simples liu. Bele la hakerek unidade. Se labarik hakerek unidade, iha Tetun ka Inglés, tenke hanesan ho unidade ne'ebé pergunta husu: <code>80 kg</code> la simu ba naruk iha sentímetru, no <code>sentavu 50</code> la simu iha kaixa ho marka <code>$</code>.</p>
   <h3>Kréditu no lisensa</h3>
   <p>Adapta hosi <a href="${ORIGINAL}" rel="noopener">SG Maths Thinkers</a>, ComputingSG nian, liuhosi edisaun Malázia, no hakerek fali ba Timor-Leste. Orden tópiku sira tuir índise livru hanoin matemátika ida; la uza testu ka dezeñu hosi livru ne'e. Dezeñu kolajen sira <b>halo ho IA</b>. Dezeñu matemátika halo ho kódigu atu hanesan loos ho pergunta ida-idak. Padraun soru sira kria foun ba site ne'e; la'ós kópia hosi komunidade ida nia tais. Konteúdu fahe ho lisensa <a href="${LICENCE}" rel="noopener">CC BY-NC-SA 4.0</a>; kódigu MIT.</p>
   <p class="note">Hetan sala ida, ka iha liafuan Tetun di'ak liu? Hato'o mai ami iha <a href="${ISSUES}" rel="noopener">pájina GitHub</a>.</p>`;

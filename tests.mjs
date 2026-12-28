@@ -58,7 +58,7 @@ pc.push([{ kind: 'set', answer: [3, 5] }, '5 or 3', true], [{ kind: 'set', answe
   [{ kind: 'pair', answer: [2, -1] }, '(2, −1)', true], [{ kind: 'pair', answer: [2, -1] }, '(-1, 2)', false],
   [{ kind: 'ineq', answer: 'm<2' }, '2>m', true], [{ kind: 'ineq', answer: 'm<2' }, 'm<=2', false], [{ kind: 'ineq', answer: '-1<=x<3' }, '-1 ≤ x < 3', true],
   [{ kind: 'expr', answer: '3x-4' }, '-(4-3x)', true], [{ kind: 'expr', answer: '3x-4', simplified: true }, '-(4-3x)', false], [{ kind: 'expr', answer: '3x-4' }, '3x+4', false]);
-pc.push([{ answer: 25 }, '2,5', false], [{ answer: 1.125 }, '1,125', true], [{ answer: 1125 }, '1,125', true], [{ answer: 1.125 }, '1,126', false], [{ answer: 2.5 }, '2,5', true], [{ answer: 125 }, '12,5', false], [{ answer: 1200 }, '1,20,0', false], [{ answer: 1200.5 }, '$1,200.50', true], [{ answer: 1200 }, '1,200', true], [{ answer: 1234567 }, '1,234,567', true], [{ answer: 12 }, '1,2', false], [{ answer: 5 }, '5 loron', true], [{ answer: 5 }, '5 days', true], 
+pc.push([{ answer: 25 }, '2,5', false], [{ answer: 1.125 }, '1,125', true], [{ answer: 1125 }, '1,125', false], [{ answer: 1.125 }, '1,126', false], [{ answer: 2.5 }, '2,5', true], [{ answer: 125 }, '12,5', false], [{ answer: 1200 }, '1,20,0', false], [{ answer: 1200.5 }, '$1,200.50', false], [{ answer: 1200 }, '1,200', false], [{ answer: 1234567 }, '1,234,567', false], [{ answer: 12 }, '1,2', false], [{ answer: 5 }, '5 loron', true], [{ answer: 5 }, '5 days', true], 
   [{ answer: 5 }, '5 cm³', true], [{ answer: 5 }, '5 cm2', true], [{ answer: 0.5 }, '1/2 oras', true], [{ answer: 5 }, '5 tens', false], [{ answer: 5 }, '5 dezena', false], [{ answer: 5 }, 'loron 5', true], [{ answer: 3 }, 'dezena 3', false], [{ answer: 12 }, '12 km/h', true]);
 const mq = (template, answer) => ({ type: 'blanks', template, blanks: [{ answer }] });
 for (const [q, v, exp] of [[mq('${0}', 0.5), '50 centavos', false], [mq('${0}', 0.5), '0.50', true], [mq('${0}', 50), '50 centavos', false], [mq('{0} centavos', 50), '$0.50', false], [mq('{0} centavos', 50), '50 centavos', true]])
@@ -155,6 +155,16 @@ for (const [tpl, want] of [['{0} cm<br>{1} kg', ['cm', 'kg']], ['Length = {0}<br
 {
   const { execFileSync } = await import('child_process');
   try { execFileSync(process.execPath, [new URL('./tools/summary.mjs', import.meta.url).pathname, '--check']); } catch (e) { bad++; console.log('FAIL', String(e.stdout || e).trim()); }
+}
+// ----- typing numbers (js/numbers.js): digits only in a big number, a point or a comma in a decimal -----
+{
+  const { diagnoseBlank } = await import('./js/marking.js');
+  const no = [[20000, '20,000'], [20000, '20.000'], [20000, '20 000'], [20000, '20\u00a0000'], [20, '20.000'], [1250000, '1.250.000'], [1250000, '1,250,000'], [1125, '1,125'], [1125, '1.125'], [1250.5, '1,250.5'], [1250.5, '1.250,5'], [400, '1,200/3'], [-20000, '-20,000']];
+  const yes = [[20000, '20000'], [0.5, '0,5'], [0.5, '0.5'], [-0.5, '-0,5'], [0.625, '0,625'], [1.125, '1,125'], [1.125, '1.125'], [1250.5, '1250,5'], [1250.5, '1250.5'], [0.75, '3/4'], [1.75, '1 3/4']];
+  for (const [answer, v] of no) if (diagnoseBlank({ answer }, v) !== 'sep') { bad++; console.log('TYPING FAIL', answer, v, 'should ask for digits only'); }
+  for (const [answer, v] of yes) if (diagnoseBlank({ answer }, v) !== '') { bad++; console.log('TYPING FAIL', answer, v, 'should be accepted'); }
+  for (const [answer, v] of [[25, '2,5'], [625, '0,625'], [125, '12,5'], [7, '20,5']]) if (checkBlank({ answer }, v)) { bad++; console.log('TYPING FAIL', answer, v, 'should be wrong'); }
+  for (const [answer, v, ok] of [[[2, 5], '2,5', true], [[2, 500], '2,500', true], [[2026, 2027], '2026 or 2027', true], [[2026, 2027], '2,026 or 2,027', false], [[2026, 2027], '2.026 or 2.027', false]]) if (checkBlank({ kind: 'set', answer }, v) !== ok) { bad++; console.log('TYPING FAIL set', answer, v); }
 }
 console.log(`${n} questions checked, ${bad} problems`);
 process.exit(bad ? 1 : 0);
