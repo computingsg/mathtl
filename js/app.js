@@ -13,10 +13,12 @@ import { sectionNav, clearSectionNav } from './lesson.js?v=20261229a';
 import { t as tr, isTet, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261229a';
 import * as A from './art.js';
 import { mountNumberNote } from './numbers.js?v=20261229a';
+import { fitLabels } from './fit.js';
 import { mountWide } from './wide.js?v=20261229c';
 if (isTet) (await import('./labels.js')).startLabels(); // Tetum words inside the drawings
 
 const main = document.getElementById('main');
+fitLabels(main);
 mountWide(main, tr);
 const SITE = 'TL Maths Thinkers';
 
@@ -60,7 +62,7 @@ function shell() {
   nav.append(box);
   const foot = document.querySelector('.foot');
   foot.innerHTML = `<p>${tr('Free maths-thinking practice for children in Timor-Leste, Grade 1 to Grade 6. The questions and stories are set in Timor-Leste. Pictures are AI-generated; Lenu the sea turtle and all the maths drawings are drawn in code.')}</p>
-  <p>${tr('Adapted from {0} by ComputingSG · Progress is saved on this device only.', '<a href="https://github.com/computingsg/mathsg" rel="noopener">SG Maths Thinkers</a>')}</p>
+  <p>${tr('Adapted from {0} by ComputingSG · Progress is saved on this device only.', '<a href="https://computing.sg/mathsg/" rel="noopener">SG Maths Thinkers</a>')}</p>
   <p>${tr('Other countries: {0}', '<a href="https://computing.sg/aseanmath/">Maths Thinkers around ASEAN</a>')}</p>`;
 }
 shell();
@@ -323,7 +325,7 @@ function renderProgress() {
 const LAW = 'https://www.mj.gov.tl/jornal/?q=node/6512';
 const MAP = 'https://github.com/computingsg/mathtl/blob/main/docs/CURRICULUM.md';
 const WORDS = 'https://github.com/computingsg/mathtl/blob/main/docs/TETUM-MATHS-WORDS.md';
-const ORIGINAL = 'https://github.com/computingsg/mathsg';
+const ORIGINAL = 'https://computing.sg/mathsg/';
 const LICENCE = 'https://creativecommons.org/licenses/by-nc-sa/4.0/';
 const ISSUES = 'https://github.com/computingsg/mathtl/issues';
 const ABOUT_EN = `

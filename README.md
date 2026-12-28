@@ -2,7 +2,7 @@
 
 Free, interactive maths-thinking practice for children in Timor-Leste, in **English** with a **Tetum** switch (EN | TET) on every page.
 
-**Live site:** https://computing.sg/mathtl/ (once GitHub Pages is turned on for this repository)
+**Live site:** https://computing.sg/mathtl/
 
 - **Let's Explore** (Mai Esplora): a worked story, one step at a time
 - **Remember** (Hanoin Hetan): the key ideas in a few sentences
