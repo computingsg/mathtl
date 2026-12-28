@@ -1,4 +1,4 @@
-import { t } from './i18n.js?v=20261224c';
+import { t } from './i18n.js?v=20261228b';
 
 // Progress kept on this device (localStorage, falls back to memory).
 // This site's own key: the other country sites share this web address and many topic ids, so a shared key would mix the stars.

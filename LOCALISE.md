@@ -175,6 +175,7 @@ A `kind: 'text'` answer is a word the child types. If it is an English word, let
 - A bare number, or the unit the box asks for, is accepted. Any other unit gets a nudge and does not use up a try. Money too: `50 centavos` is not accepted in a `$` box.
 - The unit is read from the template: after the box in English (`{0} minutes`), before it in Tetum (`minutu {0}`), and after it for symbols (`{0} cm`). If it is not printed next to the box, set `unit: 'years'` on the blank. `node tests.mjs` fails when English and Tetum disagree.
 - After changing `app.js`, `engine.js`, `store.js`, `marking.js`, `units.js`, `i18n.js` or `style.css`, change the `?v=` date in **every** import of them and in `index.html`.
+- **After adding, moving or renaming a topic, a question id or a topic picture:** run `node tools/summary.mjs`. The site first loads only `js/content/summary.js` (topic ids, question ids, pictures) and fetches a topic's own unit file when a pupil opens it (`js/content/load.js`). `tests.mjs` fails while the summary is out of date. The local words are built the same way, one file per topic, in `js/i18n/tet/topics/`.
 
 ## Lesson pages: section links and graph tables (December 2026)
 - `js/lesson.js` draws the strip that stays in view (example, Remember, current question). They are buttons, because the router uses the part after `#`.

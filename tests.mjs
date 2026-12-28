@@ -2,7 +2,7 @@
 // and the stored answers pass the same checker the site uses.
 import { TOPICS } from './js/content/index.js';
 import { checkQuestion, checkBlank, answerText, THINK } from './js/engine.js';
-import { readFileSync } from 'fs';
+import { readdirSync, readFileSync } from 'fs';
 import { diagnose, diagnoseBlank, feedback, SAY } from './js/marking.js';
 import { boxContext, showUnit, UNITS } from './js/units.js';
 import { TET } from './js/i18n.js';
@@ -98,7 +98,7 @@ for (const [template, blanks, typed, kind, whys, has, not] of marks) {
 }
 // the printed unit is accepted and a contradictory one is not, in every number box on the site, in English and in Tetum
 const tetum = {};
-for (let g = 1; g <= 6; g++) Object.assign(tetum, JSON.parse(readFileSync(new URL(`./js/i18n/tet/p${g}.json`, import.meta.url))));
+Object.assign(tetum, ...readdirSync(new URL('./js/i18n/tet/topics/', import.meta.url)).map(f => JSON.parse(readFileSync(new URL('./js/i18n/tet/topics/' + f, import.meta.url), 'utf8'))));
 for (const [tid, t] of Object.entries(TOPICS)) (t.practice || []).forEach((q, k) => {
   if (q.type !== 'blanks') return;
   const en = boxContext(q, false), tet = boxContext({ ...q, template: tetum[`${tid}|practice.${k}.template`]?.[1] || q.template }, true);
@@ -150,6 +150,11 @@ for (const [tpl, want] of [['{0} cm<br>{1} kg', ['cm', 'kg']], ['Length = {0}<br
   setQ('T', 'd', { status: 'redone', tries: 1 }); is('old name for solved with help', [getQ('T', 'd').status, topicScore(topic).helped], ['later', 2]);
   noteSolved('T', 'c'); is('old reveal, then solved', getQ('T', 'c').status, 'later');
   resetAll();
+}
+// ----- the browser loads one topic at a time: its list of topics is up to date, and each topic arrives whole -----
+{
+  const { execFileSync } = await import('child_process');
+  try { execFileSync(process.execPath, [new URL('./tools/summary.mjs', import.meta.url).pathname, '--check']); } catch (e) { bad++; console.log('FAIL', String(e.stdout || e).trim()); }
 }
 console.log(`${n} questions checked, ${bad} problems`);
 process.exit(bad ? 1 : 0);
