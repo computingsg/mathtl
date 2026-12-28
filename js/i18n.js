@@ -2,7 +2,7 @@
 //  - The choice is kept in localStorage ('tltet-lang'); ?lang=tet or ?lang=en in the URL sets it once.
 //  - t(english, ...args) returns the Tetum of a UI string in Tetum mode ({0}, {1} are filled from args).
 //  - Catalog titles and blurbs: i18n/tet/catalog.json (English → Tetum), applied once at startup.
-//  - Topic content: js/i18n/tet/<level>.json (built by tools/i18n/build.mjs), applied to a topic just before it is shown.
+//  - Topic content: js/i18n/tet/topics/<topic id>.json (built by tools/i18n/build.mjs), applied to a topic just before it is shown.
 //    Each entry is "<topicId>|<path>": [hash of the English, Tetum]; a stale or missing entry leaves the English in place.
 import { walk, hash } from './walk.js';
 
@@ -105,6 +105,7 @@ export const TET = {
   "Choose a grade": "Hili klase",
   "All grades": "Klase hotu",
   "Loading…": "Loke hela…",
+  "Other countries: {0}": "Nasaun seluk: {0}",
   "This page did not load. Check the internet connection, then try again.": "Pájina ida-ne'e la loke. Haree internet, depois koko fali.",
   "Try again": "Koko fali",
   "Coming soon": "Sei mai",

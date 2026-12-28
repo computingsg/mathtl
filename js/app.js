@@ -7,10 +7,10 @@ import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
 import { TOPICS, loadTopic, isLoaded } from './content/load.js';
 import { fmt } from './format.js';
 // The ?v= makes returning visitors load a matching set of files. Change it whenever one of these files changes.
-import { renderQuestion } from './engine.js?v=20261228b';
-import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261228b';
-import { sectionNav, clearSectionNav } from './lesson.js?v=20261228b';
-import { t as tr, isTet, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261228b';
+import { renderQuestion } from './engine.js?v=20261228c';
+import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261228c';
+import { sectionNav, clearSectionNav } from './lesson.js?v=20261228c';
+import { t as tr, isTet, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261228c';
 import * as A from './art.js';
 if (isTet) (await import('./labels.js')).startLabels(); // Tetum words inside the drawings
 
@@ -57,7 +57,8 @@ function shell() {
   nav.append(box);
   const foot = document.querySelector('.foot');
   foot.innerHTML = `<p>${tr('Free maths-thinking practice for children in Timor-Leste, Grade 1 to Grade 6. The questions and stories are set in Timor-Leste. Pictures are AI-generated; Lenu the sea turtle and all the maths drawings are drawn in code.')}</p>
-  <p>${tr('Adapted from {0} by ComputingSG · Progress is saved on this device only.', '<a href="https://github.com/computingsg/mathsg" rel="noopener">SG Maths Thinkers</a>')}</p>`;
+  <p>${tr('Adapted from {0} by ComputingSG · Progress is saved on this device only.', '<a href="https://github.com/computingsg/mathsg" rel="noopener">SG Maths Thinkers</a>')}</p>
+  <p>${tr('Other countries: {0}', '<a href="https://computing.sg/aseanmath/">Maths Thinkers around ASEAN</a>')}</p>`;
 }
 shell();
 
