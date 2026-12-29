@@ -38,7 +38,7 @@ A plain static site with no build step, except for the Tetum files.
 ```
 python3 -m http.server      # then open http://localhost:8000
 node tests.mjs              # checks every answer key with the site's own checker
-node tools/i18n/build.mjs   # i18n/tet/*.json → js/i18n/tet/p1.json … p6.json
+node tools/i18n/build.mjs   # i18n/tet/*.json → js/i18n/tet/topics/<topic id>.json
 node tools/i18n/labels.mjs  # words inside the drawings → js/i18n/tet/labels.json
 node tools/i18n/test.mjs    # is every string translated and up to date?
 for f in tools/verify/*.py tools/verify/p*/*.py; do python3 $f | tail -1; done   # recomputes every answer independently
